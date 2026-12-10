@@ -87,6 +87,6 @@
     "Existing CARLA, C-Track, PCD, native container images and ONNX reused",
     "Bounded 8m, requested 5km/h cap; no full-road or HIL/real-vehicle claim",
     "Headless only in this series",
-    "No remote Git push or new clean build performed"
+    "This regression did not clone and rebuild the published candidate from scratch"
   ]
 }
