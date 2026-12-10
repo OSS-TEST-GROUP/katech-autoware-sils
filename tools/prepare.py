@@ -78,6 +78,12 @@ def sources(destination):
     cwd=destination/'src'/patch['repository']
     run(['git','apply','--check',str(file)],cwd=cwd)
     run(['git','apply',str(file)],cwd=cwd)
+    build_patch=lock.get('build_environment_patch')
+    if build_patch:
+        file=ROOT/build_patch['file']
+        if digest(file)!=build_patch['sha256']:raise ValueError('Build environment patch differs')
+        run(['git','apply','--check',str(file)],cwd=destination)
+        run(['git','apply',str(file)],cwd=destination)
     stamp={'lock_sha256':digest(ROOT/'sources.lock.json'),'repos_sha256':digest(ROOT/'autoware.repos')}
     (destination/'.sils-prepared.json').write_text(json.dumps(stamp,indent=2)+'\n')
 
@@ -96,7 +102,12 @@ def build_base(destination):
     for path,_ in pairs:
         diff=subprocess.check_output(['git','-C',str(path),'diff','--binary','HEAD'])
         untracked=subprocess.check_output(['git','-C',str(path),'ls-files','--others','--exclude-standard'],text=True).splitlines()
-        if path==destination/'src'/patch['repository']:
+        if path==destination and lock.get('build_environment_patch'):
+            build_patch=lock['build_environment_patch'];file=ROOT/build_patch['file']
+            if digest(file)!=build_patch['sha256'] or diff!=file.read_bytes():
+                raise ValueError('Unexpected build environment changes')
+            run(['git','apply','--reverse','--check',str(file)],cwd=path)
+        elif path==destination/'src'/patch['repository']:
             run(['git','apply','--reverse','--check',str(ROOT/patch['file'])],cwd=path)
             # The committed upstream base has no CARLA calibration files: they are untracked after apply.
             expected_untracked=['individual_params/config/default/carla_sensor_kit/sensor_kit_calibration.yaml',

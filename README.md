@@ -5,6 +5,12 @@ CARLA 0.9.15와 K-Autoware의 설치·빌드를 한 곳에서 관리하기 위�
 
 [통합 설치·검증 매뉴얼](docs/INTEGRATION_MANUAL.md)에 다운로드·빌드·GPU 엔진 생성·세션 준비·실행·종료 명령과 실제 검증 범위를 설명합니다. 기계 판독용 결과는 [validation.json](validation.json)에 기록합니다. 모델 수치 비교와 실제 주행 결과는 구분합니다.
 
+### 2026-12-10 신규 빌드 의존성 보완 — 검증 진행 중
+
+캐시가 없는 새 Docker에서 빌드하던 중 AutonomouStuff 패키지 서버가 HTTP 403을 반환하여 기반 이미지 설치가 실패했습니다. 수정 브랜치는 [공식 pacmod3_msgs 소스](https://github.com/astuff/pacmod3_msgs)를 `f16e787d5e3d32d0958c0346363501f0be449b2f`로 고정해 함께 빌드합니다. 기존 PACMOD 인터페이스 소스는 유지하며, SILS에서 사용하는 설치 절차에 접근 불가능한 바이너리 저장소를 등록하지 않습니다.
+
+`sources.lock.json`에는 설치 절차 보완 패치의 SHA256을 기록하고, `prepare.py sources`가 새 복제본에만 적용합니다. 기존 소스 폴더의 준비 기록을 수정하지 말고 새 소스 폴더를 만드세요. **이번 보완본의 전체 빌드와 신규 설치 주행 검증은 진행 중이며 main에 반영하지 않았습니다.**
+
 ## 2026-12-10 업데이트: 한 SSD에서 실행
 
 이 수정본은 `fix/shared-filesystem-session` 브랜치에 있으며 **main 반영은 대기 중**입니다. **일반 호스트 Docker에서 자산과 로그를 같은 ext4 파일시스템에 두는 실행 방식**을 지원합니다. 새 세션을 준비할 때 `tools/session.py init`의 필수 인자와 함께 `--storage-layout shared`를 지정하세요. 기본값 `independent`는 기존처럼 서로 다른 파일시스템을 요구합니다.
@@ -38,7 +44,7 @@ git rev-parse HEAD
 
 2026-11-01에는 같은 PC의 별도 호스트 Docker에서 표준 NVIDIA GPU 연결, CARLA·RViz 실제 창 표시, 위치·목표 입력 토픽 연동, 8.02m 제한 주행·STOP·정상 종료를 추가 확인했습니다. `session.py init --gui`는 차량 중심 지도와 **원본** Camera6 영상을 표시합니다. 마우스로 모든 버튼을 직접 조작한 시험이나 다른 PC 검증으로 확대 해석하지 마세요.
 
-- `sources.lock.json`, `autoware.repos`: 기존 K-Autoware와 하위 저장소 32개의 고정 커밋.
+- `sources.lock.json`, `autoware.repos`: 기존 K-Autoware와 하위 저장소 33개의 고정 커밋.
 - `patches/`: 별도 로컬 커밋으로만 존재하던 CARLA 센서 기본 설정. 기존 저장소에는 적용하지 않습니다.
 - `reference_runtime/`: SILS의 신호 제어, 위치추정 감시, 조향·화면 추적, 브리지, 계획 보정 코드. 개별 파일 대신 세션 실행기를 사용하세요.
 - `tools/session.py`: 새 세션 준비·감시·실행·종료. 명시적 포트·ROS domain·이미지 ID·전용 볼륨을 사용하며 기본 시작은 STOP입니다.

@@ -123,6 +123,10 @@ repositories:
     type: git
     url: https://github.com/tier4/pacmod_interface.git
     version: 6e6839bfc22b25b524543d436022f103e1caad83
+  vehicle/external/pacmod3_msgs:
+    type: git
+    url: https://github.com/astuff/pacmod3_msgs.git
+    version: f16e787d5e3d32d0958c0346363501f0be449b2f
   vehicle/sample_vehicle_launch:
     type: git
     url: https://github.com/autowarefoundation/sample_vehicle_launch.git
