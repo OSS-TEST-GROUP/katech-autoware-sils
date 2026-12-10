@@ -58,10 +58,27 @@ def mount_health(path,expected,min_free):
     return free
 
 
+def storage_health(installation,runtime,bulk_mount,runtime_mount,layout='independent'):
+    """Keep both reserves on a shared volume; never silently migrate a session."""
+    if layout not in ('independent','shared'):
+        raise ValueError('Unknown storage layout')
+    same=Path(installation).stat().st_dev==Path(runtime).stat().st_dev
+    if same!=(layout=='shared'):
+        raise RuntimeError('Storage layout changed; initialize a new session with the explicit layout')
+    bulk_reserve,runtime_reserve=(170*GIB,170*GIB) if same else (150*GIB,20*GIB)
+    return dict(bulk_free_bytes=mount_health(installation,bulk_mount,bulk_reserve),
+                runtime_free_bytes=mount_health(runtime,runtime_mount,runtime_reserve),
+                storage_layout=layout,shared_reserve_bytes=170*GIB if same else None)
+
+
 def validate_descriptor(data):
     if data.get('schema')!=1 or data.get('simulation_only') is not True or data.get('auto_engage') is not False:
         raise ValueError('Explicit non-auto-engaging simulation session required')
     safe_name(data['name']);endpoint(data['docker_host']);endpoint(data['parent_host'])
+    if data.get('storage_layout','independent') not in ('independent','shared'):
+        raise ValueError('Unknown storage layout')
+    if data.get('storage_layout')=='shared' and data.get('parent'):
+        raise ValueError('Shared storage requires a normal host Docker daemon')
     for value in data['images'].values():
         if not re.fullmatch(r'sha256:[a-f0-9]{64}',value):raise ValueError('Pinned image ID required')
     if set(data['images'])!={'control','decision','perception'}:raise ValueError('Three native images required')

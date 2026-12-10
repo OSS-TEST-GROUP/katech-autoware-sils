@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-10",
+  "scope": "Local shared-filesystem launcher candidate using existing installation assets and native images",
+  "clean_rebuild": false,
+  "formal_witness_evaluation": false,
+  "base_commit": "1ee4336f77859da921d695f29bacb64700fad734",
+  "host_gpu": "NVIDIA GeForce RTX 4080",
+  "driver_version": "580.196.07",
+  "storage_layout": "shared",
+  "combined_free_reserve_gib": 170,
+  "runtime_log_limit_mib": 1536,
+  "normal_host_docker": true,
+  "generated_fresh_classifier_engines": true,
+  "classifier_engine_validation_passed": true,
+  "native_image_ids": {
+    "perception": "sha256:af2edaa2ead2cb25ac6eecf1f439de1d31ffd35d7c008c03937c2db24ae0dd1b",
+    "decision": "sha256:93fe736ac762f485ccadca09bab14066755ed12a6d7f95ea277b194d43c7b81f",
+    "control": "sha256:5f3699d2a5320b9cbb494877072b8e758355538bf7f895d2c36e2f29542b5b54"
+  },
+  "rounds": [
+    {
+      "passed": true,
+      "startup_passed": true,
+      "shutdown_passed": true,
+      "distance_m": 8.176219862340325,
+      "stop_confirmed": true,
+      "collision_events": 0,
+      "max_physical_speed_mps": 1.3029745817184448,
+      "error": null,
+      "round": 1
+    },
+    {
+      "passed": true,
+      "startup_passed": true,
+      "shutdown_passed": true,
+      "distance_m": 8.013011989016363,
+      "stop_confirmed": true,
+      "collision_events": 0,
+      "max_physical_speed_mps": 1.3378355503082275,
+      "error": null,
+      "round": 2,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "passed": true,
+      "startup_passed": true,
+      "shutdown_passed": true,
+      "distance_m": 8.111374505621418,
+      "stop_confirmed": true,
+      "collision_events": 0,
+      "max_physical_speed_mps": 1.3660136461257935,
+      "error": null,
+      "round": 3,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "passed": true,
+      "startup_passed": true,
+      "shutdown_passed": true,
+      "distance_m": 8.052792141014342,
+      "stop_confirmed": true,
+      "collision_events": 0,
+      "max_physical_speed_mps": 1.2755844593048096,
+      "error": null,
+      "round": 4,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "passed": true,
+      "startup_passed": true,
+      "shutdown_passed": true,
+      "distance_m": 8.11044104767749,
+      "stop_confirmed": true,
+      "collision_events": 0,
+      "max_physical_speed_mps": 1.2987030744552612,
+      "error": null,
+      "round": 5,
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "all_five_passed": true,
+  "limitations": [
+    "Existing CARLA, C-Track, PCD, native container images and ONNX reused",
+    "Bounded 8m, requested 5km/h cap; no full-road or HIL/real-vehicle claim",
+    "Headless only in this series",
+    "No remote Git push or new clean build performed"
+  ]
+}

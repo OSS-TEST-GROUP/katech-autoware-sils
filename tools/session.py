@@ -25,7 +25,7 @@ from prepare_runtime import prepare, validate as validate_runtime
 from container_command import partition_command, safe_name
 from gui_support import prepare_gui, check_gui
 from session_support import (command, endpoint, digest, save, mount_record, mount_health,
-    validate_descriptor, verify_files, gpu_identity, check_owned_volumes, GIB)
+    validate_descriptor, verify_files, gpu_identity, check_owned_volumes, storage_health, GIB)
 
 OFFICIAL_BINARY='1da989e4ff136e0658fdea421bc1da2b0e5cb018c6e767efc4f6129c21ab1a81'
 
@@ -52,10 +52,10 @@ def initialize(a):
     if bundle.exists() or a.bundle.is_symlink():raise ValueError('New private bundle directory required')
     if ROOT==bundle or ROOT in bundle.parents:raise ValueError('Private bundle cannot be inside public repository')
     if not bundle.parent.is_dir():raise ValueError('Create the chosen runtime parent directory first')
-    if bundle.parent.stat().st_dev==installation.stat().st_dev:
-        raise ValueError('Runtime logs must be on a different filesystem from bulk installation')
+    if a.storage_layout=='shared' and a.parent:
+        raise ValueError('Shared storage requires a normal host Docker daemon')
     bulk=mount_record(installation);runtime_mount=mount_record(bundle.parent)
-    mount_health(installation,bulk,150*GIB);mount_health(bundle.parent,runtime_mount,20*GIB)
+    storage_health(installation,bundle.parent,bulk,runtime_mount,a.storage_layout)
     installed=json.loads((installation/'assets-installation.json').read_text())
     if installed['map_id']!=a.map:raise ValueError('Selected map differs from installed assets')
     if digest(installation/'carla/CarlaUE4/Binaries/Linux/CarlaUE4-Linux-Shipping')!=OFFICIAL_BINARY:
@@ -115,6 +115,7 @@ def initialize(a):
         docker_host=a.docker_host,parent_host=a.parent_host,daemon=daemon,parent=parent,
         gpu_driver_dir=a.gpu_driver_dir,images=images,volumes=volumes,seed=seed,bundle_id=unique,
         bulk_mount=bulk,runtime_mount=runtime_mount,gpu=gpu_identity(),models=models,centerpoint=centerpoint,
+        storage_layout=a.storage_layout,
         engine_report=engine_report,gui=gui,
         map_files=[dict(file=f.name,sha256=digest(f)) for f in (installation/'autoware_map').iterdir() if f.is_file()],
         stage_files={str(f.relative_to(bundle/'stage')):digest(f) for f in (bundle/'stage').rglob('*') if f.is_file()},
@@ -153,15 +154,17 @@ class Session:
         self.check_storage()
 
     def check_storage(self):
-        return dict(bulk_free_bytes=mount_health(self.cfg['installation'],self.cfg['bulk_mount'],150*GIB),
-            runtime_free_bytes=mount_health(self.bundle,self.cfg['runtime_mount'],20*GIB))
+        return storage_health(self.cfg['installation'],self.bundle,self.cfg['bulk_mount'],
+            self.cfg['runtime_mount'],self.cfg.get('storage_layout','independent'))
 
     def transport(self,args):
         return self.outer+['exec',self.parent['name'],*args] if self.parent else args
 
     def heartbeat(self):
         health=self.check_storage()
-        used=int(command(self.transport(['du','-sb',str(self.runtime)]),timeout=8).stdout.split()[0])
+        # Include CARLA/server and supervisor logs on a normal host, not only /runtime.
+        measured=self.runtime if self.parent else self.out
+        used=int(command(self.transport(['du','-sb',str(measured)]),timeout=8).stdout.split()[0])
         if self.parent:used+=sum(p.stat().st_size for p in self.out.rglob('*') if p.is_file())
         if used>=1536*1024**2:raise RuntimeError('Runtime log high-water reached')
         health.update(installation_id=self.ident,wall_time=time.time(),used_bytes=used,pid=os.getpid())
@@ -386,6 +389,8 @@ def main():
     init.add_argument('--name',required=True);init.add_argument('--map',choices=['ctrack'],required=True)
     init.add_argument('--docker-host',default='unix:///var/run/docker.sock');init.add_argument('--parent-host',default='unix:///var/run/docker.sock')
     init.add_argument('--parent');init.add_argument('--gpu-driver-dir')
+    init.add_argument('--storage-layout',choices=['independent','shared'],default='independent',
+        help='Explicit shared ext4 mode retains a combined 170 GiB free-space reserve; normal host Docker only')
     init.add_argument('--gui',action='store_true',help='Opt-in visible CARLA and RViz; local X11 and normal host GPU runtime required')
     init.add_argument('--port',type=int,default=2480);init.add_argument('--domain',type=int,default=222)
     for kind,default in [('perception','perception-runtime'),('decision','adsw-decision-carla'),('control','adsw-control-carla')]:

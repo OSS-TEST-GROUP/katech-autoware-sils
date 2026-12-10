@@ -1,7 +1,9 @@
 import tempfile
 from pathlib import Path
 import unittest
-from session_support import endpoint, check_mount, verify_files, digest, validate_descriptor, check_owned_volumes
+from unittest.mock import patch
+from types import SimpleNamespace
+from session_support import endpoint, check_mount, verify_files, digest, validate_descriptor, check_owned_volumes, storage_health, GIB
 
 
 class SessionSupportTests(unittest.TestCase):
@@ -62,3 +64,32 @@ class SessionSupportTests(unittest.TestCase):
     def test_aliased_volume_refused(self):
         v,r=self.volume_fixture();v['engines']=v['models']
         with self.assertRaises(ValueError):check_owned_volumes(v,'owner',r)
+
+    def test_shared_preserves_combined_reserve(self):
+        with patch('session_support.Path.stat',return_value=SimpleNamespace(st_dev=1)), patch('session_support.mount_health',return_value=200*GIB) as health:
+            result=storage_health('/a','/b',{}, {},'shared')
+            self.assertEqual([c.args[2] for c in health.call_args_list],[170*GIB,170*GIB])
+            self.assertEqual(result['storage_layout'],'shared')
+
+    def test_legacy_session_cannot_silently_share_storage(self):
+        with patch('session_support.Path.stat',return_value=SimpleNamespace(st_dev=1)), patch('session_support.mount_health') as health:
+            with self.assertRaises(RuntimeError):storage_health('/a','/b',{}, {})
+            health.assert_not_called()
+
+    def test_shared_session_refuses_moved_mount(self):
+        with patch('session_support.Path.stat',side_effect=[SimpleNamespace(st_dev=1),SimpleNamespace(st_dev=2)]):
+            with self.assertRaises(RuntimeError):storage_health('/a','/b',{}, {},'shared')
+
+    def test_independent_retains_old_reserves(self):
+        with patch('session_support.Path.stat',side_effect=[SimpleNamespace(st_dev=1),SimpleNamespace(st_dev=2)]), patch('session_support.mount_health',return_value=200*GIB) as health:
+            storage_health('/a','/b',{}, {})
+            self.assertEqual([c.args[2] for c in health.call_args_list],[150*GIB,20*GIB])
+
+    def test_shared_propagates_disk_or_health_failure(self):
+        with patch('session_support.Path.stat',return_value=SimpleNamespace(st_dev=1)), patch('session_support.mount_health',side_effect=RuntimeError('reserve')):
+            with self.assertRaises(RuntimeError):storage_health('/a','/b',{}, {},'shared')
+
+    def test_shared_descriptor_requires_native_host(self):
+        d=self.descriptor();d['storage_layout']='shared';validate_descriptor(d)
+        d['parent']=dict(name='parent',id='2'*64);d['gpu_driver_dir']='/tmp/driver'
+        with self.assertRaises(ValueError):validate_descriptor(d)
