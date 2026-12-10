@@ -26,3 +26,20 @@ index c7c23a2..3504c08 100644
 +  # PACMOD messages are supplied by the pinned SILS source manifest.
 +  # Other dependencies continue to resolve through the standard ROS sources.
 +  roles: []
+diff --git a/docker/scripts/cleanup_system.sh b/docker/scripts/cleanup_system.sh
+index 7212792..5de909d 100755
+--- a/docker/scripts/cleanup_system.sh
++++ b/docker/scripts/cleanup_system.sh
+@@ -6,9 +6,9 @@ function cleanup_system() {
+     local ros_distro=$2
+ 
+     find /usr/lib/"$lib_dir"-linux-gnu -name "*.a" -type f -delete &&
+-        find / -name "*.o" -type f -delete &&
+-        find / -name "*.h" -type f -delete &&
+-        find / -name "*.hpp" -type f -delete &&
++        find / -xdev -name "*.o" -type f -delete &&
++        find / -xdev -name "*.h" -type f -delete &&
++        find / -xdev -name "*.hpp" -type f -delete &&
+         rm -rf /autoware/ansible /autoware/ansible-galaxy-requirements.yaml /autoware/setup-dev-env.sh /autoware/*.env \
+             /root/.local/pipx /opt/ros/"$ros_distro"/include /opt/autoware/include /etc/apt/sources.list.d/cuda*.list \
+             /etc/apt/sources.list.d/docker.list /etc/apt/sources.list.d/nvidia-docker.list \

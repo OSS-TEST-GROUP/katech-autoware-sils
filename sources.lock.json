@@ -7,9 +7,9 @@
   "import_manifest": "autoware.repos",
   "repositories": 33,
   "build_environment_patch": {
-    "file": "patches/pinned-pacmod-source.patch",
-    "sha256": "965f05f4bb1e8002383719e1b9550d62db77ca967ba6182a4074501a2f8f4637",
-    "reason": "Build pacmod3_msgs from its pinned official source instead of the unavailable AutonomouStuff package server."
+    "file": "patches/sils-build-environment.patch",
+    "sha256": "9f15e3a8220f9e42240719a868c8dd3d2830b832ac5969cf2bcc640c0e266134",
+    "reason": "Build pinned PACMOD messages from source and restrict image cleanup to its root filesystem, excluding virtual or mounted filesystems."
   },
   "local_calibration_patch": {
     "repository": "param/autoware_individual_params",
