@@ -7,7 +7,7 @@ CARLA 0.9.15와 K-Autoware의 설치·빌드를 한 곳에서 관리하기 위�
 
 ## 2026-12-10 업데이트: 한 SSD에서 실행
 
-현재 `main`은 `v0.1.0` 이후의 개발 버전이며, **일반 호스트 Docker에서 자산과 로그를 같은 ext4 파일시스템에 두는 실행 방식**을 지원합니다. 새 세션을 준비할 때 `tools/session.py init`의 필수 인자와 함께 `--storage-layout shared`를 지정하세요. 기본값 `independent`는 기존처럼 서로 다른 파일시스템을 요구합니다.
+이 수정본은 `fix/shared-filesystem-session` 브랜치에 있으며 **main 반영은 대기 중**입니다. **일반 호스트 Docker에서 자산과 로그를 같은 ext4 파일시스템에 두는 실행 방식**을 지원합니다. 새 세션을 준비할 때 `tools/session.py init`의 필수 인자와 함께 `--storage-layout shared`를 지정하세요. 기본값 `independent`는 기존처럼 서로 다른 파일시스템을 요구합니다.
 
 - 공유형은 **170 GiB 이상의 여유 공간**을 요구하며, 실행 중에도 마운트 동일성·쓰기 가능 여부·파일시스템 오류·여유 공간을 검사합니다.
 - 회차별 로그는 CARLA 서버 로그를 포함해 **1.5 GiB 상한**으로 감시합니다. 기존 세션 설정을 직접 고치지 말고 새 세션을 만드세요.
@@ -16,10 +16,10 @@ CARLA 0.9.15와 K-Autoware의 설치·빌드를 한 곳에서 관리하기 위�
 
 [회차별 시험 결과](validation/shared-filesystem-20261210.json)와 [세션 준비 방법](docs/INTEGRATION_MANUAL.md#52-새-세션-준비)을 확인하세요. 공유형은 저장장치 장애 격리나 디스크 공간 예약을 제공하지 않습니다. 큰 빌드·다운로드와 주행 시험을 동시에 실행하지 않는 편이 좋습니다.
 
-한 SSD 지원 소스를 받으려면 새 폴더에 `main`을 복제하고 실제 커밋을 기록합니다. **기존 `v0.1.0` 태그에는 이 옵션이 없습니다.**
+한 SSD 지원 소스를 받으려면 새 폴더에 아래 수정 브랜치를 복제하고 실제 커밋을 기록합니다. **기존 `v0.1.0` 태그에는 이 옵션이 없습니다.**
 
 ```bash
-git clone --branch main --single-branch https://github.com/OSS-TEST-GROUP/katech-autoware-sils.git katech-autoware-sils-new
+git clone --branch fix/shared-filesystem-session --single-branch https://github.com/OSS-TEST-GROUP/katech-autoware-sils.git katech-autoware-sils-new
 cd katech-autoware-sils-new
 git rev-parse HEAD
 ```
@@ -80,7 +80,7 @@ CARLA 소스 빌드는 기본값이 아닙니다. 개발자가 필요할 때 Unr
 
 ## 별도 설치 검증 절차
 
-아래는 준비 절차 요약입니다. 실행은 통합 매뉴얼 5절을 따르세요. 기존 작업 폴더와 다른 새 경로를 사용하세요. CARLA 설치에는 최소 60 GiB 여유 공간을 요구하며, 소스 컨테이너 빌드 공간은 별도로 필요합니다. 기본 실행 방식은 별도 파일시스템의 로그 경로와 자산 150 GiB·로그 20 GiB 여유를 요구합니다. 현재 main에서는 일반 호스트 Docker에 `init --storage-layout shared`를 명시하면 한 ext4 파일시스템에서도 합산 170 GiB 여유 및 동일한 오류 감시 조건으로 실행할 수 있습니다. 소스 폴더만 SSD에 놓아도 Docker 이미지가 자동으로 그 SSD에 저장되는 것은 아닙니다.
+아래는 준비 절차 요약입니다. 실행은 통합 매뉴얼 5절을 따르세요. 기존 작업 폴더와 다른 새 경로를 사용하세요. CARLA 설치에는 최소 60 GiB 여유 공간을 요구하며, 소스 컨테이너 빌드 공간은 별도로 필요합니다. 기본 실행 방식은 별도 파일시스템의 로그 경로와 자산 150 GiB·로그 20 GiB 여유를 요구합니다. 이 수정 브랜치에서는 일반 호스트 Docker에 `init --storage-layout shared`를 명시하면 한 ext4 파일시스템에서도 합산 170 GiB 여유 및 동일한 오류 감시 조건으로 실행할 수 있습니다. 소스 폴더만 SSD에 놓아도 Docker 이미지가 자동으로 그 SSD에 저장되는 것은 아닙니다.
 
 `DOWNLOADS`와 `INSTALL`은 사용자가 선택한 새 다운로드·설치 경로입니다. C-Track 다운로드는 GitHub 자격 증명 도우미 또는 `GH_TOKEN`/`GITHUB_TOKEN` 환경의 기존 읽기 권한을 사용합니다. 토큰을 명령 인자나 설정 파일에 직접 적지 마세요. C-Track 저장소가 비공개인지 확인하며 자산 서버로 인증 토큰을 전달하지 않습니다.
 
