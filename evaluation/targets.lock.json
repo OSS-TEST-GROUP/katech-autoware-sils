@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "report_revision": "Fixed source candidate for witness evaluation; rehearsal results and witness sign-off are separate",
+  "sils": {
+    "url": "https://github.com/OSS-TEST-GROUP/katech-autoware-sils.git",
+    "ref": "fix/shared-filesystem-session",
+    "commit": "5a714216df86c9d99761e107605c43c92cda1191"
+  },
+  "autoware": {
+    "url": "https://github.com/OSS-TEST-GROUP/katech-autoware.git",
+    "ref": "feature/korean-perception-20261030",
+    "commit": "b371b2dd39383b79209fd41532f5c87aad3a5aaf"
+  },
+  "universe": {
+    "url": "https://github.com/OSS-TEST-GROUP/katech-autoware-universe.git",
+    "ref": "feature/korean-perception-20261030",
+    "commit": "b35f857da26577811eb37a85fd29436acedf34bf",
+    "package": "perception/autoware_korean_traffic_light_models"
+  },
+  "unresolved_report_commit": "c54ccc93f04f6642603506b3943002eddcbb0b5e",
+  "repetitions": 5,
+  "note": "Perception v0.3.0 is a distribution version; do not infer an existing Git tag. This kit is an external evaluator, not a modification of evaluated sources."
+}

@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scope": "Exact public model identity across SILS and released perception package; not accuracy or backend parity",
+  "models": [
+    {
+      "file": "korean_tl_yolox_s_pilot_batch_1.onnx",
+      "kind": "detector",
+      "batch": 1,
+      "bytes": 35798407,
+      "sha256": "4a66122cc8c364ecc356ff651ddff808f986b6bafa3a109edb126adb4867c962",
+      "url": "https://github.com/OSS-TEST-GROUP/katech-autoware-sils/releases/download/models-korean-tl-20261030/korean_tl_yolox_s_pilot_batch_1.onnx"
+    },
+    {
+      "file": "korean_tl_yolox_s_pilot_batch_6.onnx",
+      "kind": "detector",
+      "batch": 6,
+      "bytes": 35869391,
+      "sha256": "4197987260520c57d301a5fddefd63abfa037965f8de2e7cb8b8ea833a03334e",
+      "url": "https://github.com/OSS-TEST-GROUP/katech-autoware-sils/releases/download/models-korean-tl-20261030/korean_tl_yolox_s_pilot_batch_6.onnx"
+    },
+    {
+      "file": "candidate_c_batch_1.onnx",
+      "kind": "classifier",
+      "batch": 1,
+      "bytes": 8900482,
+      "sha256": "47a3cf703e2bf0eb5a89a27ba928d89611897f7a63ad96ee8ade6270bdb3f30a",
+      "url": "https://github.com/OSS-TEST-GROUP/katech-autoware-sils/releases/download/models-korean-tl-20261030/candidate_c_batch_1.onnx"
+    },
+    {
+      "file": "candidate_c_batch_6.onnx",
+      "kind": "classifier",
+      "batch": 6,
+      "bytes": 8900482,
+      "sha256": "987c0a8d868ce11917481da2b2bf785609b549db6d41aed7d2d64e7220bd13d2",
+      "url": "https://github.com/OSS-TEST-GROUP/katech-autoware-sils/releases/download/models-korean-tl-20261030/candidate_c_batch_6.onnx"
+    }
+  ]
+}

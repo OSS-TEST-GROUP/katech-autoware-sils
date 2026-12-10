@@ -1,0 +1,35 @@
+# Run after session init, before the first SILS run; normal host Docker only.
+# SILS_SESSION is the absolute directory containing session.json.
+set -euo pipefail
+unset DOCKER_HOST DOCKER_CONTEXT DOCKER_CONFIG BUILDX_BUILDER
+export SILS_SESSION
+SILS_DATA_VOLUME=$(python3 -c \
+  'import json,os;from pathlib import Path;print(json.loads((Path(os.environ["SILS_SESSION"])/"session.json").read_text())["volumes"]["data"])')
+SILS_IMAGE=$(python3 -c \
+  'import json,os;from pathlib import Path;print(json.loads((Path(os.environ["SILS_SESSION"])/"session.json").read_text())["images"]["perception"])')
+SILS_OWNER=$(python3 -c \
+  'import json,os;from pathlib import Path;print(json.loads((Path(os.environ["SILS_SESSION"])/"session.json").read_text())["bundle_id"])')
+test "$(docker --host unix:///var/run/docker.sock volume inspect \
+  --format '{{index .Labels "katech.sils.bundle"}}' "$SILS_DATA_VOLUME")" = "$SILS_OWNER" || exit 1
+SILS_MODEL_CONFIG="$SILS_SESSION/stage/share/obigo_launch/config/perception/object_recognition/detection/lidar_model/centerpoint_tiny.param.yaml"
+docker --host unix:///var/run/docker.sock run --rm --gpus all \
+  --network none --user 1000:1000 --memory 16g --memory-swap 16g --cpus 4 \
+  --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,size=1g \
+  -e HOME=/tmp -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+  --mount "type=volume,src=$SILS_DATA_VOLUME,dst=/autoware_data" \
+  --mount "type=bind,src=$SILS_MODEL_CONFIG,dst=/model-config.yaml,readonly" \
+  --entrypoint /bin/bash "$SILS_IMAGE" -c \
+  'set -e; source /opt/ros/humble/setup.bash; source /opt/autoware/setup.bash;
+  test -w /autoware_data/lidar_centerpoint;
+  exec ros2 launch autoware_lidar_centerpoint lidar_centerpoint.launch.xml \
+  data_path:=/autoware_data model_name:=centerpoint_tiny \
+  model_param_path:=/model-config.yaml build_only:=true'
+docker --host unix:///var/run/docker.sock run --rm --network none \
+  --mount "type=volume,src=$SILS_DATA_VOLUME,dst=/data,readonly" \
+  --entrypoint /usr/bin/python3 "$SILS_IMAGE" -c \
+  'from pathlib import Path;import hashlib,json
+p=Path("/data/lidar_centerpoint")
+names=["pts_voxel_encoder_centerpoint_tiny.engine","pts_backbone_neck_head_centerpoint_tiny.engine"]
+rows=[dict(file=n,bytes=(p/n).stat().st_size,sha256=hashlib.sha256((p/n).read_bytes()).hexdigest()) for n in names]
+assert all(r["bytes"]>0 for r in rows)
+print(json.dumps(rows,indent=2))'

@@ -1,0 +1,113 @@
+{
+  "updated_utc": "2026-12-10T10:52:03.920234+00:00",
+  "formal_witness": "NOT_PERFORMED",
+  "source_commit": "5a714216df86c9d99761e107605c43c92cda1191",
+  "build_status": "PASSED",
+  "sils_status": "PASS",
+  "perception_original": "NOT_PASS",
+  "perception_supplemental": "NOT_PASS",
+  "original_pdf_changed": false,
+  "sils_details": [
+    "각 회차는 새 CARLA/인지·판단·제어 기동, STOP 상태 확인, 새 경로, 8m 제한 주행, STOP 및 정상 종료를 포함합니다.",
+    "Ubuntu 22.04 amd64, RTX 4080, NVIDIA 580.196.07, 동일 NVMe 파일시스템의 명시적 shared 모드. 다른 PC 및 실보드 검증이 아닙니다.",
+    "기존 이미지 없는 별도 Docker에서 소스부터 빌드했으며 이번 작업의 중간 계층은 수정 재시도에 사용했습니다. 최종 실행은 새 태그의 이미지 ID를 대조한 일반 호스트 Docker를 사용합니다."
+  ],
+  "sils_summary": "신규 이미지의 제한 주행 5/5회 통과. 5회 기준 종합 PASS.",
+  "sils_rounds": [
+    {
+      "round": 1,
+      "status": "PASS",
+      "distance_m": 8.119256941953369,
+      "max_speed_mps": 1.34109365940094,
+      "collisions": 0,
+      "stop": true,
+      "shutdown": true
+    },
+    {
+      "round": 2,
+      "status": "PASS",
+      "distance_m": 8.154359059954642,
+      "max_speed_mps": 1.2547683715820312,
+      "collisions": 0,
+      "stop": true,
+      "shutdown": true
+    },
+    {
+      "round": 3,
+      "status": "PASS",
+      "distance_m": 8.092132068928496,
+      "max_speed_mps": 1.3464267253875732,
+      "collisions": 0,
+      "stop": true,
+      "shutdown": true
+    },
+    {
+      "round": 4,
+      "status": "PASS",
+      "distance_m": 8.10531399752929,
+      "max_speed_mps": 1.2589082717895508,
+      "collisions": 0,
+      "stop": true,
+      "shutdown": true
+    },
+    {
+      "round": 5,
+      "status": "PASS",
+      "distance_m": 8.090180172643658,
+      "max_speed_mps": 1.3491801023483276,
+      "collisions": 0,
+      "stop": true,
+      "shutdown": true
+    }
+  ],
+  "classifier_engine_validation": {
+    "schema": 1,
+    "scope": "synthetic FP32 GPU/CPU parity only",
+    "accuracy_test": false,
+    "integration_complete": false,
+    "results": [
+      {
+        "engine": "mobilenetv2_batch_1_fp32.engine",
+        "engine_sha256": "5c0aa66e2151ef6239bca6adc3d0ee31a2bdc99737db3b03a7882c554cd9713d",
+        "onnx_sha256": "47a3cf703e2bf0eb5a89a27ba928d89611897f7a63ad96ee8ade6270bdb3f30a",
+        "batch": 1,
+        "trt_version": "10.8.0.43",
+        "precision_request": "fp32",
+        "tf32": false,
+        "workspace_mib": 512,
+        "build_seconds": 8.07788083899868,
+        "cases": 18,
+        "case_type": "zeros, ones, seeded uniform noise",
+        "max_absolute_error": 1.1920928955078125e-07,
+        "atol": 0.0002,
+        "finite_normalized": true,
+        "top1_agreement": true,
+        "signal_gate_agreement": true,
+        "repeat_500_bitwise_stable": true,
+        "latency_p95_ms": 0.18903485015471228,
+        "passed": true
+      },
+      {
+        "engine": "mobilenetv2_batch_6_fp32.engine",
+        "engine_sha256": "9b0cf5f9db248165d846ac856df30cec2bba215fd3dd1d38e6929b171929dcec",
+        "onnx_sha256": "987c0a8d868ce11917481da2b2bf785609b549db6d41aed7d2d64e7220bd13d2",
+        "batch": 6,
+        "trt_version": "10.8.0.43",
+        "precision_request": "fp32",
+        "tf32": false,
+        "workspace_mib": 512,
+        "build_seconds": 6.982929032998072,
+        "cases": 18,
+        "case_type": "zeros, ones, seeded uniform noise",
+        "max_absolute_error": 1.1920928955078125e-07,
+        "atol": 0.0002,
+        "finite_normalized": true,
+        "top1_agreement": true,
+        "signal_gate_agreement": true,
+        "repeat_500_bitwise_stable": true,
+        "latency_p95_ms": 0.3260512490669498,
+        "passed": true
+      }
+    ]
+  }
+}

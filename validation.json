@@ -1,4 +1,11 @@
 {
+  "additional_verification_20261210": {
+    "evidence": "validation/clean-build-20261210.json",
+    "scope": "Fresh source/assets/images; five same-PC bounded SILS runs passed. Historical tests below were not all rerun.",
+    "witness_evaluation": "evaluation/README.txt",
+    "formal_witness": false,
+    "perception_photo_status": "NOT_PASS"
+  },
   "as_of": "2026-11-01T06:48:36.104526+00:00",
   "passed": true,
   "scope": "Previously validated selected same-PC low-speed integration remains recorded below; current expanded qualification is incomplete, particularly S-course curb/map mismatch. Not a final release.",

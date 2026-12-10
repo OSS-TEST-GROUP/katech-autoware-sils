@@ -5,29 +5,39 @@ CARLA 0.9.15와 K-Autoware의 설치·빌드를 한 곳에서 관리하기 위�
 
 [통합 설치·검증 매뉴얼](docs/INTEGRATION_MANUAL.md)에 다운로드·빌드·GPU 엔진 생성·세션 준비·실행·종료 명령과 실제 검증 범위를 설명합니다. 기계 판독용 결과는 [validation.json](validation.json)에 기록합니다. 모델 수치 비교와 실제 주행 결과는 구분합니다.
 
-### 2026-12-10 신규 빌드 의존성 보완 — 검증 진행 중
+### 2026-12-10 신규 빌드 및 5회 SILS 사전시험 완료
+
+고정 커밋 `5a714216df86c9d99761e107605c43c92cda1191`을 공개 Git에서 새로 복제하고, 기존 이미지·빌드 캐시가 없는 전용 Docker에서 인지·판단·제어 및 추론 실행 이미지를 빌드했습니다. CARLA·모델·허가된 비공개 자산도 새로 다운로드했습니다. 재시도에서는 **이번 작업에서 만든 중간 계층만** 재사용했습니다.
+
+Ubuntu 22.04 amd64 / RTX 4080의 새 세션에서 **기동·경로 생성 → 8m 제한 주행 → STOP → 정상 종료를 5회 모두 통과**했습니다. 이동 거리 8.09~8.15m, 최대 실제 속도 4.52~4.86km/h, 충돌 0건입니다. 요청 상한은 5km/h입니다. 분류 TensorRT batch 1·6 수치 비교와 각 500회 반복 검사, CenterPoint tiny 엔진 생성도 확인했습니다. [신규 빌드·회차별 결과](validation/clean-build-20261210.json)를 참고하세요.
+
+**신호등 사진 시험은 별도이며 NOT_PASS입니다.** 최초 고정 입력은 매회 6/10, 일반 크기 보충 입력은 매회 8/10으로 각각 5회 반복됐습니다. 작은 고정 세트의 일치 수이며 모델의 일반화 정확도 60%/80%를 뜻하지 않습니다. 실패 사진을 삭제하거나 정답·임계값을 바꾸지 않았습니다. [입회평가 안내](docs/WITNESS_EVALUATION.md), [실행 키트](evaluation/README.txt), [평가 매뉴얼](evaluation/evaluation_manual.pdf)에 시나리오·명령·실패 사례와 제한을 구분했습니다. **공식 입회평가는 아직 실시하지 않았습니다.**
+
+현재 문서가 포함된 main과 실제 빌드·주행 기준 커밋은 구분합니다. 평가 키트는 위 `5a71421…` 및 인지 소스의 고정 커밋을 복제합니다. 기존 `v0.1.0` 태그는 변경하지 않았습니다.
+
+#### 신규 빌드에서 보완한 사항
 
 캐시가 없는 새 Docker에서 빌드하던 중 AutonomouStuff 패키지 서버가 HTTP 403을 반환하여 기반 이미지 설치가 실패했습니다. 수정 브랜치는 [공식 pacmod3_msgs 소스](https://github.com/astuff/pacmod3_msgs)를 `f16e787d5e3d32d0958c0346363501f0be449b2f`로 고정해 함께 빌드합니다. 기존 PACMOD 인터페이스 소스는 유지하며, SILS에서 사용하는 설치 절차에 접근 불가능한 바이너리 저장소를 등록하지 않습니다.
 
-`sources.lock.json`에는 설치 절차 보완 패치의 SHA256을 기록하고, `prepare.py sources`가 새 복제본에만 적용합니다. 기존 소스 폴더의 준비 기록을 수정하지 말고 새 소스 폴더를 만드세요. **이번 보완본의 전체 빌드와 신규 설치 주행 검증은 진행 중이며 main에 반영하지 않았습니다.**
+`sources.lock.json`에는 설치 절차 보완 패치의 SHA256을 기록하고, `prepare.py sources`가 새 복제본에만 적용합니다. 기존 소스 폴더의 준비 기록을 수정하지 말고 새 소스 폴더를 만드세요.
 
-추가로, rootless Docker에서 이미지 정리 중 `/proc/tty/driver` 접근 거부로 중단되는 문제를 보완했습니다. 정리 검색을 이미지의 루트 파일시스템으로 제한해 `/proc`·`/sys`·다른 마운트를 탐색하지 않습니다. ROS·CUDA 기반 이미지와 핵심 패키지 29개의 빌드는 확인했으며, 최종 인지·판단·제어 이미지는 재검증 중입니다.
+추가로, rootless Docker에서 이미지 정리 중 `/proc/tty/driver` 접근 거부로 중단되는 문제를 보완했습니다. 정리 검색을 이미지의 루트 파일시스템으로 제한해 `/proc`·`/sys`·다른 마운트를 탐색하지 않습니다. 최종 인지·판단·제어 이미지의 빌드와 새 호스트 실행을 확인했습니다.
 
 ## 2026-12-10 업데이트: 한 SSD에서 실행
 
-이 수정본은 `fix/shared-filesystem-session` 브랜치에 있으며 **main 반영은 대기 중**입니다. **일반 호스트 Docker에서 자산과 로그를 같은 ext4 파일시스템에 두는 실행 방식**을 지원합니다. 새 세션을 준비할 때 `tools/session.py init`의 필수 인자와 함께 `--storage-layout shared`를 지정하세요. 기본값 `independent`는 기존처럼 서로 다른 파일시스템을 요구합니다.
+현재 main은 **일반 호스트 Docker에서 자산과 로그를 같은 ext4 파일시스템에 두는 실행 방식**을 지원합니다. 새 세션을 준비할 때 `tools/session.py init`의 필수 인자와 함께 `--storage-layout shared`를 지정하세요. 기본값 `independent`는 기존처럼 서로 다른 파일시스템을 요구합니다.
 
 - 공유형은 **170 GiB 이상의 여유 공간**을 요구하며, 실행 중에도 마운트 동일성·쓰기 가능 여부·파일시스템 오류·여유 공간을 검사합니다.
 - 회차별 로그는 CARLA 서버 로그를 포함해 **1.5 GiB 상한**으로 감시합니다. 기존 세션 설정을 직접 고치지 말고 새 세션을 만드세요.
 - RTX 4080에서 **기동 → 약 8m 제한 주행 → 정지 → 정상 종료를 5회 모두 통과**했습니다. 요청 속도 상한 5km/h, 실제 거리 8.01~8.18m, 충돌 0회입니다.
-- 이 시험은 **기존 CARLA·C-Track·PCD·native 컨테이너 이미지·ONNX를 재사용**하고 GPU 분류 엔진과 세션을 새로 만든 검증입니다. **이 수정 커밋을 새로 복제해 전체 빌드·설치하는 재현 검증은 아직 수행하지 않았습니다.**
+- 위 8.01~8.18m 수치는 **기존 자산·이미지를 재사용한 선행 시험**입니다. 이후 수행한 신규 다운로드·전체 빌드의 5회 시험은 위의 신규 빌드 결과에 별도로 기록했습니다. 서로 다른 시험 결과를 합산하지 않습니다.
 
 [회차별 시험 결과](validation/shared-filesystem-20261210.json)와 [세션 준비 방법](docs/INTEGRATION_MANUAL.md#52-새-세션-준비)을 확인하세요. 공유형은 저장장치 장애 격리나 디스크 공간 예약을 제공하지 않습니다. 큰 빌드·다운로드와 주행 시험을 동시에 실행하지 않는 편이 좋습니다.
 
-한 SSD 지원 소스를 받으려면 새 폴더에 아래 수정 브랜치를 복제하고 실제 커밋을 기록합니다. **기존 `v0.1.0` 태그에는 이 옵션이 없습니다.**
+현재 소스와 문서를 받으려면 새 폴더에 main을 복제하고 실제 커밋을 기록합니다. **기존 `v0.1.0` 태그에는 한 SSD 옵션이 없습니다.** 입회평가 재현에는 `evaluation/evaluate.py clone`으로 고정 커밋을 받으세요.
 
 ```bash
-git clone --branch fix/shared-filesystem-session --single-branch https://github.com/OSS-TEST-GROUP/katech-autoware-sils.git katech-autoware-sils-new
+git clone --branch main --single-branch https://github.com/OSS-TEST-GROUP/katech-autoware-sils.git katech-autoware-sils-new
 cd katech-autoware-sils-new
 git rev-parse HEAD
 ```

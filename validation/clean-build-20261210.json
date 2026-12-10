@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-12-10T10:52:03.964830+00:00",
+  "mode": "rehearsal",
+  "formal_witness": false,
+  "status": "PASS",
+  "scope": "Fresh source build and five bounded native SILS startup/drive/stop/shutdown runs on the same PC",
+  "sils_build_and_runtime_commit": "5a714216df86c9d99761e107605c43c92cda1191",
+  "upstream_autoware": {
+    "url": "https://github.com/OSS-TEST-GROUP/katech-autoware.git",
+    "commit": "3033d4a5bd50018fcc20545e0d8d73835e4f001d"
+  },
+  "imported_repositories": 33,
+  "build_environment_patch": {
+    "file": "patches/sils-build-environment.patch",
+    "sha256": "9f15e3a8220f9e42240719a868c8dd3d2830b832ac5969cf2bcc640c0e266134",
+    "reason": "Build pinned PACMOD messages from source and restrict image cleanup to its root filesystem, excluding virtual or mounted filesystems."
+  },
+  "initial_images": 0,
+  "initial_containers": 0,
+  "initial_build_cache": "0B",
+  "preexisting_sils_images_or_assets_used": false,
+  "retries_reused_only_downloads_and_intermediate_layers_generated_during_this_job": true,
+  "environment": {
+    "os": "Ubuntu 22.04",
+    "architecture": "amd64",
+    "gpu": "RTX 4080",
+    "driver": "580.196.07",
+    "docker": "29.2.0",
+    "build_daemon": "dedicated rootless overlay2",
+    "runtime_daemon": "normal host NVIDIA Docker",
+    "storage_layout": "shared",
+    "filesystem": "ext4 on NVMe",
+    "ros": "Humble",
+    "carla": "0.9.15"
+  },
+  "images": [
+    {
+      "Id": "sha256:ec4a3c7de3d033ce02e4a0674df4a51bdbf040a90a51b550834036316fe5831f",
+      "RepoTags": [
+        "katech-autoware-sils:adsw-perception-carla-cuda"
+      ],
+      "Created": "2026-12-10T19:11:15.42710297+09:00",
+      "Architecture": "amd64",
+      "Os": "linux",
+      "Size": 13236772219
+    },
+    {
+      "Id": "sha256:545c725ac2df27eef02bbef5bad07c49f752e5724709dc47fe5e78d39c1196a2",
+      "RepoTags": [
+        "katech-autoware-sils:adsw-decision-carla"
+      ],
+      "Created": "2026-12-10T18:48:10.139186944+09:00",
+      "Architecture": "amd64",
+      "Os": "linux",
+      "Size": 4021300332
+    },
+    {
+      "Id": "sha256:0acafd162abe86ac65a806c9452995e91043ba62167a9438ede8d57cb22667c0",
+      "RepoTags": [
+        "katech-autoware-sils:adsw-control-carla"
+      ],
+      "Created": "2026-12-10T19:20:48.544369535+09:00",
+      "Architecture": "amd64",
+      "Os": "linux",
+      "Size": 4508264823
+    },
+    {
+      "Id": "sha256:2a760929b462879d6a0fa42865f60c04142aa5a9c4b3154ac1ad020a496550b5",
+      "RepoTags": [
+        "katech-autoware-sils:perception-runtime"
+      ],
+      "Created": "2026-12-10T19:21:18.460592888+09:00",
+      "Architecture": "amd64",
+      "Os": "linux",
+      "Size": 13427243343
+    }
+  ],
+  "runtime_transfer": [
+    {
+      "part": "perception",
+      "source": "katech-autoware-sils:perception-runtime",
+      "target": "katech-sils-clean-20261210:5a714216df86-perception",
+      "image_id": "sha256:2a760929b462879d6a0fa42865f60c04142aa5a9c4b3154ac1ad020a496550b5"
+    },
+    {
+      "part": "decision",
+      "source": "katech-autoware-sils:adsw-decision-carla",
+      "target": "katech-sils-clean-20261210:5a714216df86-decision",
+      "image_id": "sha256:545c725ac2df27eef02bbef5bad07c49f752e5724709dc47fe5e78d39c1196a2"
+    },
+    {
+      "part": "control",
+      "source": "katech-autoware-sils:adsw-control-carla",
+      "target": "katech-sils-clean-20261210:5a714216df86-control",
+      "image_id": "sha256:0acafd162abe86ac65a806c9452995e91043ba62167a9438ede8d57cb22667c0"
+    }
+  ],
+  "classifier_engine_validation": {
+    "schema": 1,
+    "scope": "synthetic FP32 GPU/CPU parity only",
+    "accuracy_test": false,
+    "integration_complete": false,
+    "results": [
+      {
+        "engine": "mobilenetv2_batch_1_fp32.engine",
+        "engine_sha256": "5c0aa66e2151ef6239bca6adc3d0ee31a2bdc99737db3b03a7882c554cd9713d",
+        "onnx_sha256": "47a3cf703e2bf0eb5a89a27ba928d89611897f7a63ad96ee8ade6270bdb3f30a",
+        "batch": 1,
+        "trt_version": "10.8.0.43",
+        "precision_request": "fp32",
+        "tf32": false,
+        "workspace_mib": 512,
+        "build_seconds": 8.07788083899868,
+        "cases": 18,
+        "case_type": "zeros, ones, seeded uniform noise",
+        "max_absolute_error": 1.1920928955078125e-07,
+        "atol": 0.0002,
+        "finite_normalized": true,
+        "top1_agreement": true,
+        "signal_gate_agreement": true,
+        "repeat_500_bitwise_stable": true,
+        "latency_p95_ms": 0.18903485015471228,
+        "passed": true
+      },
+      {
+        "engine": "mobilenetv2_batch_6_fp32.engine",
+        "engine_sha256": "9b0cf5f9db248165d846ac856df30cec2bba215fd3dd1d38e6929b171929dcec",
+        "onnx_sha256": "987c0a8d868ce11917481da2b2bf785609b549db6d41aed7d2d64e7220bd13d2",
+        "batch": 6,
+        "trt_version": "10.8.0.43",
+        "precision_request": "fp32",
+        "tf32": false,
+        "workspace_mib": 512,
+        "build_seconds": 6.982929032998072,
+        "cases": 18,
+        "case_type": "zeros, ones, seeded uniform noise",
+        "max_absolute_error": 1.1920928955078125e-07,
+        "atol": 0.0002,
+        "finite_normalized": true,
+        "top1_agreement": true,
+        "signal_gate_agreement": true,
+        "repeat_500_bitwise_stable": true,
+        "latency_p95_ms": 0.3260512490669498,
+        "passed": true
+      }
+    ]
+  },
+  "centerpoint_engine_build": {
+    "status": "PASSED",
+    "scope": "Fresh native CenterPoint tiny GPU engine build only; runtime detection checked separately",
+    "method": "Upstream lidar_centerpoint.launch.xml build_only:=true",
+    "image_id": "sha256:2a760929b462879d6a0fa42865f60c04142aa5a9c4b3154ac1ad020a496550b5",
+    "model_config_sha256": "2d6bd67a7caaf78e32b54d6333de511e311418bae22834ab91c874f3910f22fa",
+    "files": [
+      {
+        "file": "pts_voxel_encoder_centerpoint_tiny.engine",
+        "bytes": 17962812,
+        "sha256": "c6105f8b76f1ce04dc48edc368002a11f5a135ae990894319503746ca2656a78"
+      },
+      {
+        "file": "pts_backbone_neck_head_centerpoint_tiny.engine",
+        "bytes": 12207276,
+        "sha256": "6df5373c5aadc62d86f965d75ebb23defe5239f0d0017fbb2c06833673bc083e"
+      }
+    ]
+  },
+  "signal_detector_backend": "ONNX Runtime CPU",
+  "signal_classifier_backend": "TensorRT GPU",
+  "vehicle_localization": "NDT/EKF",
+  "signal_roi_projection": "CARLA ground-truth pose",
+  "rounds": [
+    {
+      "round": 1,
+      "status": "PASS",
+      "started_utc": "2026-12-10T10:29:27.712545+00:00",
+      "finished_utc": "2026-12-10T10:33:36.840386+00:00",
+      "startup_passed": true,
+      "shutdown_passed": true,
+      "stop_confirmed": true,
+      "distance_m": 8.119256941953369,
+      "requested_distance_m": 8,
+      "requested_speed_cap_kmh": 5,
+      "max_physical_speed_mps": 1.34109365940094,
+      "collision_events": 0,
+      "source_result_sha256": "027d13b6abe9544172d225f5190e11df517d6b7926c1de9b15e1a308ac5d7875",
+      "drive_record_sha256": "6656d1a4acbed57c21b7a05c0cfd1697d28c8feb48f5baeda7aa287de7435b81"
+    },
+    {
+      "round": 2,
+      "status": "PASS",
+      "started_utc": "2026-12-10T10:33:36.840487+00:00",
+      "finished_utc": "2026-12-10T10:37:45.931348+00:00",
+      "startup_passed": true,
+      "shutdown_passed": true,
+      "stop_confirmed": true,
+      "distance_m": 8.154359059954642,
+      "requested_distance_m": 8,
+      "requested_speed_cap_kmh": 5,
+      "max_physical_speed_mps": 1.2547683715820312,
+      "collision_events": 0,
+      "source_result_sha256": "a6aed10079afbb2b58bb847e9db378b414706c306497dd9646c946c59aba4439",
+      "drive_record_sha256": "c966f1119959b9b464b04c30f4e86dc10788be8c033873216e6ffaf7a264620d"
+    },
+    {
+      "round": 3,
+      "status": "PASS",
+      "started_utc": "2026-12-10T10:37:45.931487+00:00",
+      "finished_utc": "2026-12-10T10:41:55.078375+00:00",
+      "startup_passed": true,
+      "shutdown_passed": true,
+      "stop_confirmed": true,
+      "distance_m": 8.092132068928496,
+      "requested_distance_m": 8,
+      "requested_speed_cap_kmh": 5,
+      "max_physical_speed_mps": 1.3464267253875732,
+      "collision_events": 0,
+      "source_result_sha256": "c02445b135bd6b40bc952f825f8b8d23d01c16d24ace3e14df066d3e02237cbe",
+      "drive_record_sha256": "5dc08d931c3b2f9cd82648dc9a972fc4c89c11062ebc9b2e3c8adf5c3f032229"
+    },
+    {
+      "round": 4,
+      "status": "PASS",
+      "started_utc": "2026-12-10T10:41:55.078511+00:00",
+      "finished_utc": "2026-12-10T10:46:03.075466+00:00",
+      "startup_passed": true,
+      "shutdown_passed": true,
+      "stop_confirmed": true,
+      "distance_m": 8.10531399752929,
+      "requested_distance_m": 8,
+      "requested_speed_cap_kmh": 5,
+      "max_physical_speed_mps": 1.2589082717895508,
+      "collision_events": 0,
+      "source_result_sha256": "09d843872c435d8a996ff26645f9d7b6b0004fc3d878fbb83ac0d92f0fa42757",
+      "drive_record_sha256": "050f9ffac5e4bce4282ad63c3f25709549cb6139d5c6fb7590d0c49d2a8512b9"
+    },
+    {
+      "round": 5,
+      "status": "PASS",
+      "started_utc": "2026-12-10T10:46:03.075629+00:00",
+      "finished_utc": "2026-12-10T10:50:11.276342+00:00",
+      "startup_passed": true,
+      "shutdown_passed": true,
+      "stop_confirmed": true,
+      "distance_m": 8.090180172643658,
+      "requested_distance_m": 8,
+      "requested_speed_cap_kmh": 5,
+      "max_physical_speed_mps": 1.3491801023483276,
+      "collision_events": 0,
+      "source_result_sha256": "ece0d8937b18ef6e011f4b6773a6428fccc5f6e93b2be2253dcb6258e7781239",
+      "drive_record_sha256": "4b4fe7c5d228819a0078a6b6e3d1d5d35e6fdea1895f72b60a0ae211d94d6c35"
+    }
+  ],
+  "perception_photo_tests": {
+    "original": {
+      "status": "NOT_PASS",
+      "repeats": 5,
+      "exact_cases_per_round": 6,
+      "cases_per_round": 10
+    },
+    "supplemental": {
+      "status": "NOT_PASS",
+      "repeats": 5,
+      "exact_cases_per_round": 8,
+      "cases_per_round": 10
+    },
+    "backend": "ONNX Runtime CPU external evaluation adapter",
+    "not_population_accuracy": true,
+    "does_not_replace_native_ROS_or_GPU_parity": true
+  },
+  "limitations": [
+    "Not formal witnessed acceptance",
+    "Same PC only, no ARM/HIL/vehicle verification",
+    "Eight-metre low-speed straight trial, not all roads/intersections/obstacle scenarios",
+    "Native YOLOX TensorRT package is built but not used by this SILS signal overlay",
+    "Photo test failures and label/ROI review remain; no threshold relaxation or post-result sample replacement"
+  ]
+}

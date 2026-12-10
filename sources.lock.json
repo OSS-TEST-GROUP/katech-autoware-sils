@@ -17,6 +17,11 @@
     "sha256": "2eb079ecccfc743a93835afe2f4f629ae416f4ae419c2ef238c31cf637911015"
   },
   "unpublished_legacy_tflite_adapter_commits_not_selected": true,
-  "full_sils_build_verified": false,
+  "full_sils_build_verified": true,
+  "full_sils_build_verification": {
+    "source_commit": "5a714216df86c9d99761e107605c43c92cda1191",
+    "evidence": "validation/clean-build-20261210.json",
+    "scope": "Same-PC fresh build and five bounded native SILS runs; not formal witnessed acceptance"
+  },
   "existing_installation_modified": false
 }
