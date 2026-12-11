@@ -1,6 +1,6 @@
 # KATECH Autoware SILS 설치·운영·검증 매뉴얼
 
-**통합 평가 문서:** [SILS + 신호등 100장 평가 매뉴얼](../evaluation/evaluation_manual.pdf) · [실행 도구 안내](../evaluation/README.txt). 아래 2026-12-10의 신호등 10장 수치는 과거 시험 이력이며, 현재 인지 평가 시나리오는 고정 100장입니다.
+**모듈별 평가 문서:** [CARLA SILS 평가 매뉴얼](../evaluation/sils_evaluation_manual.pdf) · [신호등 100장 평가 매뉴얼](../evaluation/perception100/manual.pdf) · [실행 도구 안내](../evaluation/README.txt). 아래 2026-12-10의 신호등 10장 수치는 과거 시험 이력입니다.
 
 작성 기준: 2026-12-10. **이번 신규 검증 범위는 같은 PC에서 공개 고정 소스·새 다운로드·새 이미지로 구성한 headless SILS의 5회 기동·경로 생성·8m 제한 주행·STOP·정상 종료**입니다. 각 회차 8.09~8.15m, 최대 실제 속도 4.52~4.86km/h, 충돌 0건입니다. [신규 빌드 검증 기록](../validation/clean-build-20261210.json)과 [입회평가 실행 자료](WITNESS_EVALUATION.md)를 함께 확인하세요. 공식 입회평가, 전체 도로·고속·다른 PC·HIL·실차 검증은 아닙니다.
 

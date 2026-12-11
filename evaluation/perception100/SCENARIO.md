@@ -1,6 +1,6 @@
 # 한국형 신호등 인지 SW 기능평가 시나리오
 
-**SILS와 함께 볼 통합 평가 문서:** [최신 통합 PDF](../evaluation_manual.pdf). 이 페이지는 신호등 100장 모듈의 상세 안내입니다.
+**이 모듈의 독립 문서:** [신호등 100장 평가 PDF](manual.pdf). CARLA SILS 평가는 [별도 PDF](../sils_evaluation_manual.pdf)를 사용하세요.
 
 시나리오 ID: **KTL-FUNC-100-v1** / 작성일: **2026-12-11**
 

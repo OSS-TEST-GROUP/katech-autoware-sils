@@ -5,9 +5,14 @@ CARLA 0.9.15와 K-Autoware의 설치·빌드를 한 곳에서 관리하기 위�
 
 [통합 설치·검증 매뉴얼](docs/INTEGRATION_MANUAL.md)에 다운로드·빌드·GPU 엔진 생성·세션 준비·실행·종료 명령과 실제 검증 범위를 설명합니다. 기계 판독용 결과는 [validation.json](validation.json)에 기록합니다. 모델 수치 비교와 실제 주행 결과는 구분합니다.
 
-### 통합 평가 매뉴얼
+### 모듈별 평가 매뉴얼
 
-**[SILS + 신호등 100장 통합 평가 PDF](evaluation/evaluation_manual.pdf)**에서 두 모듈의 시나리오·설치 조건·실행 명령·실제 결과·입회 기록표를 함께 확인할 수 있습니다. [실행 도구 안내](evaluation/README.txt)와 함께 사용하세요. 기존 10장 신호등 시험은 과거 이력으로 분리했습니다.
+평가 문서는 **두 개의 독립 PDF**로 제공합니다.
+
+- **[CARLA SILS 평가 매뉴얼](evaluation/sils_evaluation_manual.pdf)**: 준비 조건·빌드·세션·8m 제한 주행 5회·결과·입회 기록표.
+- **[한국형 신호등 100장 평가 매뉴얼](evaluation/perception100/manual.pdf)**: 사진 준비·설치·100장 5회·판정·결과·입회 기록표.
+
+[실행 도구 선택 안내](evaluation/README.txt)를 참고하세요. 이전 통합 PDF는 과거 문서로 보존합니다.
 
 ### 2026-12-11 신호등 인지 100장 기능시험 배포
 

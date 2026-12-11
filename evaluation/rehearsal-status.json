@@ -129,5 +129,9 @@
     "evidence": "../validation/perception100-reproduction-20261211.json"
   },
   "perception_original_and_supplemental_are_historical_10_photo_results": true,
-  "current_manual": "evaluation_manual.pdf"
+  "current_manuals": {
+    "sils": "sils_evaluation_manual.pdf",
+    "perception": "perception100/manual.pdf"
+  },
+  "legacy_combined_manual": "evaluation_manual.pdf"
 }
