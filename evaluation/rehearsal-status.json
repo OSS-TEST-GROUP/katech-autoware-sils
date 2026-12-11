@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-10T10:52:03.920234+00:00",
+  "updated_utc": "2026-12-11T04:27:22.269382+00:00",
   "formal_witness": "NOT_PERFORMED",
   "source_commit": "5a714216df86c9d99761e107605c43c92cda1191",
   "build_status": "PASSED",
@@ -109,5 +109,25 @@
         "passed": true
       }
     ]
-  }
+  },
+  "current_scenarios": {
+    "sils": "S-01",
+    "perception": "KTL-FUNC-100-v1"
+  },
+  "perception_100": {
+    "status": "PASS_CURATED_FUNCTIONAL_REHEARSAL",
+    "correct_each_round": [
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "threshold_each_round": 90,
+    "total_each_round": 100,
+    "same_outputs": true,
+    "evidence": "../validation/perception100-reproduction-20261211.json"
+  },
+  "perception_original_and_supplemental_are_historical_10_photo_results": true,
+  "current_manual": "evaluation_manual.pdf"
 }
