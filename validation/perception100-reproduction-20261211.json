@@ -116,5 +116,58 @@
     ]
   },
   "physical_other_pc_tested": false,
-  "photos_published": false
+  "photos_published": false,
+  "post_publication_reproduction": {
+    "tested_distribution_commit": "aa841c3c9899155678ea6911876b44c8f67d887b",
+    "new_public_clone": true,
+    "new_venv": true,
+    "new_public_models_download": true,
+    "input_method": "provided fixed photo folder; files checked against public manifest",
+    "started": "2026-12-11T02:58:10.113663+00:00",
+    "finished": "2026-12-11T02:58:28.783780+00:00",
+    "status": "PASS_CURATED_FUNCTIONAL_REHEARSAL",
+    "rounds": [
+      {
+        "round": 1,
+        "correct": 100,
+        "total": 100,
+        "passed": true,
+        "identical_to_first": true,
+        "result_sha256": "c6c7d9158debfa4773dd68d27171f9e1e81228c4e78bfb7f47bd4c8c15273567"
+      },
+      {
+        "round": 2,
+        "correct": 100,
+        "total": 100,
+        "passed": true,
+        "identical_to_first": true,
+        "result_sha256": "d382999d86198030558881feb1ce68e38b6320e5a6e7cd7127dbaa7f436f4cca"
+      },
+      {
+        "round": 3,
+        "correct": 100,
+        "total": 100,
+        "passed": true,
+        "identical_to_first": true,
+        "result_sha256": "f371bd41b78c3545ab29a32c566ce86d779f77427c08d70156ba84cd9650c80b"
+      },
+      {
+        "round": 4,
+        "correct": 100,
+        "total": 100,
+        "passed": true,
+        "identical_to_first": true,
+        "result_sha256": "0ba66385c540cba51ccaacb2f1ea18200987a91bc7c3a765bfb57672e8831a5a"
+      },
+      {
+        "round": 5,
+        "correct": 100,
+        "total": 100,
+        "passed": true,
+        "identical_to_first": true,
+        "result_sha256": "5b314c1913592371e6f984c387de85790d2a3e35a3011e1b3722a056d3aae454"
+      }
+    ],
+    "same_physical_pc": true
+  }
 }
