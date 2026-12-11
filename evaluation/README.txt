@@ -1,3 +1,11 @@
+현재 신호등 인지 100장 시험: perception100/README.md
+시나리오: perception100/SCENARIO.md / PDF: perception100/manual.pdf
+입력 선정·실행 조건: perception100/METHODS.md (함께 제공)
+100장에는 perception100/run.py를 사용합니다. 아래의 기존 10장 평가기와 혼용하지 마세요.
+SILS 시험은 아래 기존 절차를 따릅니다.
+
+---------------- 2026-12-10 기존 시험 이력/절차 ----------------
+
 공개 SW 입회평가 실행 키트 / 2026-12-10
 
 대상: K-Autoware SILS, 한국형 신호등 인지 SW (2개 모듈)

@@ -1,5 +1,11 @@
 # 공개 SW 기능평가 준비 및 사전시험 결과
 
+## 현재 신호등 인지 시험: 고정 100장
+
+2026-12-11 배포한 **KTL-FUNC-100-v1**은 [시나리오](../evaluation/perception100/SCENARIO.md), [실행 방법](../evaluation/perception100/README.md), [PDF](../evaluation/perception100/manual.pdf), [시험 조건 별첨](../evaluation/perception100/METHODS.md)을 함께 사용합니다. 새 환경의 다섯 회차에서 각각 100/100, 동일 출력을 확인했습니다. [재현 기록](../validation/perception100-reproduction-20261211.json)을 참고하세요. 아래의 10장 시험 자료는 이전 결과를 보존한 기록입니다. SILS 주행 절차는 기존 절차를 유지합니다.
+
+## 2026-12-10 시험 이력 및 SILS 절차
+
 대상은 **K-Autoware SILS**와 **한국형 신호등 인지 SW** 두 모듈입니다. 공개 소스를 새로 복제하고 동일 시나리오를 모듈별 5회 반복하는 절차를 제공합니다. 공식 입회·서명은 수행하지 않았습니다. 원본 결과보고서의 6.1절 보완 문안과 서명 기록표는 아래 매뉴얼에 있습니다.
 
 - [실행 명령과 환경 준비](../evaluation/README.txt)

@@ -1,0 +1,2821 @@
+{
+  "schema": 3,
+  "created_utc": "2026-12-11T02:18:04.448319+00:00",
+  "selection_uses_model_outputs": true,
+  "independent_accuracy_evaluation": false,
+  "selection": "In each stratum, size tiers >=64x20, then >=24x8, then >=4x4; within tier sort existing rank and source ID. Keep first ten distinct-image cases passing unchanged direct classifier AND selected detection+classification gates. Retain all screening outcomes.",
+  "label_status": "Dataset labels, no human or witness approval asserted",
+  "private_data": true,
+  "public_redistribution_included": false,
+  "replaces_original_test": false,
+  "source_index_sha256": "8889ed4cde47811354811a559a6cca8c94021cc5fe2b6b11edbfa01206951a19",
+  "selection_protocol_sha256": "1c58487c7cca0d1c3c86f185e6790a4207bf5bccb0c481eaeb54d71dc1de73fc",
+  "screening_sha256": "ccc87111e42c42b132984651518894a12232b59218e54358646327685ceafd83",
+  "selector_sha256": "b3b3ae84fab67e4717323230e1666b990540dbe78b4f4ed77b7ba389b6bfc9fa",
+  "models": {
+    "korean_tl_yolox_s_pilot_batch_1.onnx": "4a66122cc8c364ecc356ff651ddff808f986b6bafa3a109edb126adb4867c962",
+    "candidate_c_batch_1.onnx": "47a3cf703e2bf0eb5a89a27ba928d89611897f7a63ad96ee8ade6270bdb3f30a"
+  },
+  "cases": [
+    {
+      "id": "C001",
+      "lighting": "daylight",
+      "expected": "red",
+      "box": [
+        803,
+        385,
+        872,
+        413
+      ],
+      "search_window": [
+        734,
+        357,
+        941,
+        441
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01048240.json/1",
+      "rank": "00005011c55e7860ddb49b4051db3eb65e4fc5f2eff4e2f129ace7abe992a97d",
+      "sha256": "65468f3b97c43ad9b9866042508d4171bbaece41e3ee400c9bc03f7311f2a166",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.2236024844720497,
+      "file": "C001.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 2486129664,
+        "size": 178950
+      }
+    },
+    {
+      "id": "C002",
+      "lighting": "daylight",
+      "expected": "red",
+      "box": [
+        1045,
+        232,
+        1109,
+        255
+      ],
+      "search_window": [
+        981,
+        209,
+        1173,
+        278
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/15887128.json/2",
+      "rank": "00057604b9658800cf8f1c410455f250d3781b215c03fa3f0a49e03920198c66",
+      "sha256": "c9ed5a51be6fc4bff90d9f30806aa609733c1a42f3d7c9b4c39839c928e4d7f4",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.9938858695652174,
+      "file": "C002.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 6313502720,
+        "size": 850669
+      }
+    },
+    {
+      "id": "C003",
+      "lighting": "daylight",
+      "expected": "red",
+      "box": [
+        58,
+        194,
+        158,
+        228
+      ],
+      "search_window": [
+        0,
+        160,
+        258,
+        262
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/15280942.json/6",
+      "rank": "000833c464834b98f4f7f2efa96e4430315a38ed691cca32fe1eb3264c6e566a",
+      "sha256": "50f6b97ba3ce9598e69ff36c08c889ac2f6ff748114dd231f6e1e18715b7d0cd",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.08441176470588235,
+      "file": "C003.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 5236025344,
+        "size": 529881
+      }
+    },
+    {
+      "id": "C004",
+      "lighting": "daylight",
+      "expected": "red",
+      "box": [
+        610,
+        95,
+        678,
+        119
+      ],
+      "search_window": [
+        542,
+        71,
+        746,
+        143
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01143560.json/1",
+      "rank": "0015286e6bb9fd86077b13c390286cad2cadf03b350b21b80789b083d34c5db1",
+      "sha256": "2ca71cbe08e5de1a7d09de2c3e101dff4faa7cdb74921aee6d935ccfd12cc86e",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.08823529411764706,
+      "file": "C004.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 53898240,
+        "size": 231628
+      }
+    },
+    {
+      "id": "C005",
+      "lighting": "daylight",
+      "expected": "red",
+      "box": [
+        665,
+        278,
+        736,
+        303
+      ],
+      "search_window": [
+        594,
+        253,
+        807,
+        328
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_2.tar/./d_validation_1920_1080_daylight_2/14455736.json/1",
+      "rank": "002d880107724d207b9d20903440d49acbb06f458cd4656f4f5f2472e674d3c4",
+      "sha256": "2c3c63c469334b4808abccb580aab9a81980eec034bec63cee993bb7c2860813",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.8923943661971832,
+      "file": "C005.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_2.tar",
+        "offset": 2374382592,
+        "size": 482379
+      }
+    },
+    {
+      "id": "C006",
+      "lighting": "daylight",
+      "expected": "red",
+      "box": [
+        1186,
+        7,
+        1267,
+        81
+      ],
+      "search_window": [
+        1105,
+        0,
+        1348,
+        155
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/15665754.json/3",
+      "rank": "004e0b762156818340047725892329d2d84fcf87727c1ca124889720c9f39a61",
+      "sha256": "52048a3a2476b3104ce2c11d8ae8373d2a56f3e88cdab56f6fe3aefb0ecdbf09",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.11311311311311312,
+      "file": "C006.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 3906501632,
+        "size": 754408
+      }
+    },
+    {
+      "id": "C007",
+      "lighting": "daylight",
+      "expected": "red",
+      "box": [
+        1106,
+        319,
+        1171,
+        345
+      ],
+      "search_window": [
+        1041,
+        293,
+        1236,
+        371
+      ],
+      "source_id": "Validation/c_validation_1920_1200_daylight_1.tar/./c_validation_1920_1200_daylight_1/s01480297.json/5",
+      "rank": "005c71c00615eb77897bce4199e5b533a29f43823714e4716d92d99a3e91af6f",
+      "sha256": "1140754700264dd592aaadeb9769ab5149eefd8d596876643dd57fbd6170c674",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.31775147928994085,
+      "file": "C007.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_daylight_1.tar",
+        "offset": 401889792,
+        "size": 525863
+      }
+    },
+    {
+      "id": "C008",
+      "lighting": "daylight",
+      "expected": "red",
+      "box": [
+        825,
+        69,
+        896,
+        99
+      ],
+      "search_window": [
+        754,
+        39,
+        967,
+        129
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_2.tar/./c_validation_1280_720_daylight_2/s01503198.json/2",
+      "rank": "0061f4b644033299accab0374e0cfd8b4a52c0e46862fc392f6d32fd6fcdc50b",
+      "sha256": "8e7babcf8a0386917a13201fab54417cf750e8caa0ced5e9a04419333189bea2",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.3056338028169014,
+      "file": "C008.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_2.tar",
+        "offset": 4640174080,
+        "size": 349769
+      }
+    },
+    {
+      "id": "C009",
+      "lighting": "daylight",
+      "expected": "red",
+      "box": [
+        964,
+        307,
+        1041,
+        329
+      ],
+      "search_window": [
+        887,
+        285,
+        1118,
+        351
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/13818102.json/3",
+      "rank": "006ca1460836afe50b53b3bcb5f6d02b38fcbafbc7dce364d35b33ba983cad21",
+      "sha256": "f48219805d319ed1a03309b3fa636dcbdadac6678a8af5c6a8e3fc9f4d3e11f8",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.09149940968122787,
+      "file": "C009.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 2748837888,
+        "size": 797081
+      }
+    },
+    {
+      "id": "C010",
+      "lighting": "daylight",
+      "expected": "red",
+      "box": [
+        379,
+        50,
+        509,
+        106
+      ],
+      "search_window": [
+        249,
+        0,
+        639,
+        162
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/13907777.json/2",
+      "rank": "007edc38920edf79c0c955b19222168223159ce6577fd46c649126c87d0cf1c7",
+      "sha256": "1f90379c8c6600fa8a55edeb7d0750115111dc5078ee763054a9a56f52a2d92d",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.15164835164835164,
+      "file": "C010.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 4506431488,
+        "size": 463936
+      }
+    },
+    {
+      "id": "C011",
+      "lighting": "daylight",
+      "expected": "yellow",
+      "box": [
+        1165,
+        242,
+        1233,
+        274
+      ],
+      "search_window": [
+        1097,
+        210,
+        1301,
+        306
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/14808942.json/0",
+      "rank": "00976fba0b366a7af1c888c450b17733c30a97019b9a3a7550ed8e3acd92d1c8",
+      "sha256": "7f540014fa861740e7c8a72f839757d10199c182bbc10c2c6016bf879a4e1ff4",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.3584558823529412,
+      "file": "C011.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 1763627008,
+        "size": 368418
+      }
+    },
+    {
+      "id": "C012",
+      "lighting": "daylight",
+      "expected": "yellow",
+      "box": [
+        630,
+        146,
+        702,
+        172
+      ],
+      "search_window": [
+        558,
+        120,
+        774,
+        198
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01256657.json/0",
+      "rank": "03292c9afa78f18ebf461e1a78c45c0661e12cd7070623ac38ded48713f26dac",
+      "sha256": "f3b7c8f382a57004fd0a1dbb94bf2e3132453c3789532bc1aea27ccc8c90d717",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.38087606837606836,
+      "file": "C012.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 3790225920,
+        "size": 211985
+      }
+    },
+    {
+      "id": "C013",
+      "lighting": "daylight",
+      "expected": "yellow",
+      "box": [
+        1040,
+        212,
+        1105,
+        245
+      ],
+      "search_window": [
+        975,
+        179,
+        1170,
+        278
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/15024950.json/5",
+      "rank": "03359cf0da818180aa29bc7b14be09cada86b3aeca3b6415d854ba8f14d30452",
+      "sha256": "8a1ac01a11882b488356ea9eb4e1f07a2cead61656efdaaceb33795eb7e8b2f2",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.1696969696969697,
+      "file": "C013.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 5259487232,
+        "size": 502663
+      }
+    },
+    {
+      "id": "C014",
+      "lighting": "daylight",
+      "expected": "yellow",
+      "box": [
+        1140,
+        21,
+        1253,
+        60
+      ],
+      "search_window": [
+        1027,
+        0,
+        1366,
+        99
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/13946735.json/4",
+      "rank": "03fe2b355a0ac42df0b176c92bceb5699bc2ebb2a90aedde6dada912699dca9b",
+      "sha256": "f63df4fa511c1bf37dcb3d4928d4eb8ae3beb41e18d7a672c672b4e42d85e241",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.1145904243249376,
+      "file": "C014.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 6385568768,
+        "size": 361792
+      }
+    },
+    {
+      "id": "C015",
+      "lighting": "daylight",
+      "expected": "yellow",
+      "box": [
+        945,
+        269,
+        1009,
+        290
+      ],
+      "search_window": [
+        881,
+        248,
+        1073,
+        311
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/14088137.json/2",
+      "rank": "04630693f602422ea07288b6da966ddab10c32a377aab17d3672d3a86640fcbf",
+      "sha256": "bc0a00abf1c9903e9262269522455d7eb56f53ae508527d12ab3026600404d73",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.1056547619047619,
+      "file": "C015.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 7974132736,
+        "size": 680347
+      }
+    },
+    {
+      "id": "C016",
+      "lighting": "daylight",
+      "expected": "yellow",
+      "box": [
+        79,
+        276,
+        157,
+        300
+      ],
+      "search_window": [
+        1,
+        252,
+        235,
+        324
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/14050662.json/2",
+      "rank": "0516327b87158d0fc9709a9a819a58f15699ef077b7c2bd318d48bda275c0140",
+      "sha256": "fc07caeceef4e6dc2826266441e2428c625d404b4f3e71955407329f8e157bb9",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.045940170940170943,
+      "file": "C016.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 5498834944,
+        "size": 616664
+      }
+    },
+    {
+      "id": "C017",
+      "lighting": "daylight",
+      "expected": "yellow",
+      "box": [
+        1101,
+        64,
+        1193,
+        98
+      ],
+      "search_window": [
+        1009,
+        30,
+        1285,
+        132
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_2.tar/./d_validation_1920_1080_daylight_2/15466262.json/1",
+      "rank": "056b7730824089cd221b896b8e20f0c3c41fc393e476d26ad0b4c792655abe9e",
+      "sha256": "36290f401a7382bba3f6f19b521879e31d09a9f738a5800e34368e2e3a58885c",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.5025575447570333,
+      "file": "C017.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_2.tar",
+        "offset": 5552506368,
+        "size": 855577
+      }
+    },
+    {
+      "id": "C018",
+      "lighting": "daylight",
+      "expected": "yellow",
+      "box": [
+        885,
+        76,
+        957,
+        108
+      ],
+      "search_window": [
+        813,
+        44,
+        1029,
+        140
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01059213.json/0",
+      "rank": "058d93d10ce4d20357b7a5184c51fa3211829cc67a5c0f48522639e75d935438",
+      "sha256": "b05f8dcfb0c2f358f1d21d52c46394543e043cf999d3e73d6357580e664bc9b7",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.4340277777777778,
+      "file": "C018.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 3096911360,
+        "size": 204287
+      }
+    },
+    {
+      "id": "C019",
+      "lighting": "daylight",
+      "expected": "yellow",
+      "box": [
+        867,
+        118,
+        931,
+        147
+      ],
+      "search_window": [
+        803,
+        89,
+        995,
+        176
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01143541.json/3",
+      "rank": "0599c3a7ba94a3dbadac1cf3d73cd2d3606e5c107a2f63454662a16596602c9b",
+      "sha256": "f10427f2b42191afb3b397aa57deb86a860fe666356873d835af201a8a35a75b",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.09859913793103449,
+      "file": "C019.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 1935034880,
+        "size": 198273
+      }
+    },
+    {
+      "id": "C020",
+      "lighting": "daylight",
+      "expected": "yellow",
+      "box": [
+        1033,
+        227,
+        1107,
+        255
+      ],
+      "search_window": [
+        959,
+        199,
+        1181,
+        283
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_2.tar/./d_validation_1920_1080_daylight_2/14311215.json/4",
+      "rank": "05b3809455e6ae7293979a3706ff305becd104c09b4a0ab6b3def87ca9cdc321",
+      "sha256": "31a70d197a590a6af6d6aba12119bfe9b976405c73500a0a857a43156ab0b3c1",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.17326254826254825,
+      "file": "C020.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_2.tar",
+        "offset": 824722432,
+        "size": 755225
+      }
+    },
+    {
+      "id": "C021",
+      "lighting": "daylight",
+      "expected": "green",
+      "box": [
+        863,
+        284,
+        934,
+        309
+      ],
+      "search_window": [
+        792,
+        259,
+        1005,
+        334
+      ],
+      "source_id": "Validation/c_validation_1920_1200_daylight_1.tar/./c_validation_1920_1200_daylight_1/s01461167.json/0",
+      "rank": "001ef175198384298cb5a5dd8891bf47864071a7f03abe7255daa64799b312f6",
+      "sha256": "6db498cd6ea729a0dbd07b655292096782e6d2c639c1128e54cfe0bcbd8e73c5",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.18253521126760563,
+      "file": "C021.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_daylight_1.tar",
+        "offset": 1414152192,
+        "size": 567581
+      }
+    },
+    {
+      "id": "C022",
+      "lighting": "daylight",
+      "expected": "green",
+      "box": [
+        274,
+        64,
+        360,
+        90
+      ],
+      "search_window": [
+        188,
+        38,
+        446,
+        116
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_2.tar/./c_validation_1280_720_daylight_2/s01519267.json/2",
+      "rank": "001ef67fe6c1a2d547981e8c0c66760c3afc1617463620626b3780b2131827a4",
+      "sha256": "9694f13eca4b51ce6c329b10cd56494a51f0c54c7b4d71a99b6755a8d2b42580",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.1972271914132379,
+      "file": "C022.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_2.tar",
+        "offset": 1868903424,
+        "size": 247190
+      }
+    },
+    {
+      "id": "C023",
+      "lighting": "daylight",
+      "expected": "green",
+      "box": [
+        1048,
+        191,
+        1122,
+        214
+      ],
+      "search_window": [
+        974,
+        168,
+        1196,
+        237
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_2.tar/./d_validation_1920_1080_daylight_2/15454172.json/10",
+      "rank": "0037d6f858075f0b202f31ba68c0f77bd1f9303f3bc401d5204ea73c39ba3cea",
+      "sha256": "084b08c40ab9d0378393d47d3188d270078de943719b87d6a3ff8336a2f993bd",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.15863689776733256,
+      "file": "C023.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_2.tar",
+        "offset": 2146748928,
+        "size": 951016
+      }
+    },
+    {
+      "id": "C024",
+      "lighting": "daylight",
+      "expected": "green",
+      "box": [
+        651,
+        36,
+        723,
+        60
+      ],
+      "search_window": [
+        579,
+        12,
+        795,
+        84
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01173589.json/0",
+      "rank": "0040b6a935a4fff6a6e7d4a857a04fca4c50d485cfd660815ef239b3962fcb9c",
+      "sha256": "0e1b454cad283e336c780d1dcd343318702f35ad0ba93f82c67b0c9af1b33359",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.234375,
+      "file": "C024.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 2141262848,
+        "size": 233723
+      }
+    },
+    {
+      "id": "C025",
+      "lighting": "daylight",
+      "expected": "green",
+      "box": [
+        295,
+        74,
+        380,
+        98
+      ],
+      "search_window": [
+        210,
+        50,
+        465,
+        122
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_3.tar/./c_validation_1280_720_daylight_3/s01737566.json/6",
+      "rank": "00512380de837a0002733a5b2554c70e7254651bfbfe19b9893c48798c142bd1",
+      "sha256": "a2b0cf2b8c652b6fccb72a24f2f71a248744f25cd1ab481e1fcc1406b57387b3",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.15735294117647058,
+      "file": "C025.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_3.tar",
+        "offset": 1149200384,
+        "size": 222433
+      }
+    },
+    {
+      "id": "C026",
+      "lighting": "daylight",
+      "expected": "green",
+      "box": [
+        1649,
+        340,
+        1720,
+        364
+      ],
+      "search_window": [
+        1578,
+        316,
+        1791,
+        388
+      ],
+      "source_id": "Validation/c_validation_1920_1200_daylight_1.tar/./c_validation_1920_1200_daylight_1/s01617155.json/5",
+      "rank": "0065b6f7ac73d3cddf22bacf181e365d18b6f99b0e5998afb796c093c0729a68",
+      "sha256": "144ffef68c544f27c3712b5ed525b5f0f08b4cc583afea39f2469025243f2927",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.0715962441314554,
+      "file": "C026.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_daylight_1.tar",
+        "offset": 2079041024,
+        "size": 590337
+      }
+    },
+    {
+      "id": "C027",
+      "lighting": "daylight",
+      "expected": "green",
+      "box": [
+        972,
+        129,
+        1088,
+        167
+      ],
+      "search_window": [
+        856,
+        91,
+        1204,
+        205
+      ],
+      "source_id": "Validation/c_validation_1920_1200_daylight_1.tar/./c_validation_1920_1200_daylight_1/s01335576.json/1",
+      "rank": "00704d685cdc4a5cd41715ab15876766849daa0c27637e8f2013beea9c91e573",
+      "sha256": "2786082a99c96e2429591008734c89eb663231421ba0022b83ad0d65ac6edfed",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.20848457350272231,
+      "file": "C027.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_daylight_1.tar",
+        "offset": 2662913536,
+        "size": 476572
+      }
+    },
+    {
+      "id": "C028",
+      "lighting": "daylight",
+      "expected": "green",
+      "box": [
+        1394,
+        312,
+        1475,
+        332
+      ],
+      "search_window": [
+        1313,
+        292,
+        1556,
+        352
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/15705159.json/12",
+      "rank": "00902f3613f833ad6265813b018938be58802499698588b5fb50eb250c89903d",
+      "sha256": "9db02870435decd659c3579a2d784da74efaabe6608a41a267188fb73d348d33",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.11419753086419752,
+      "file": "C028.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 162050048,
+        "size": 874050
+      }
+    },
+    {
+      "id": "C029",
+      "lighting": "daylight",
+      "expected": "green",
+      "box": [
+        707,
+        9,
+        804,
+        39
+      ],
+      "search_window": [
+        610,
+        0,
+        901,
+        69
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_2.tar/./c_validation_1280_720_daylight_2/s01404789.json/5",
+      "rank": "00c051c6c93b77e3ea5307f21fe7039e89736f812dd4df4c9fbeebe4d85ab26c",
+      "sha256": "99e2d9371c7076cc6b980ee7a02da89a328d7bce076fc05f3df9c2aaa7a65bc0",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.20309278350515464,
+      "file": "C029.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_2.tar",
+        "offset": 6091559936,
+        "size": 243346
+      }
+    },
+    {
+      "id": "C030",
+      "lighting": "daylight",
+      "expected": "green",
+      "box": [
+        958,
+        258,
+        1043,
+        288
+      ],
+      "search_window": [
+        873,
+        228,
+        1128,
+        318
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/14878348.json/2",
+      "rank": "00c1c7323cc160552aa2f227df9cc65ffc0ed72338c26da6a854de2d8680857c",
+      "sha256": "09a7aec2140f7dd8a2f3f0b367c146bfab8899116a5b1697395a5f08a48ed222",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.16745098039215686,
+      "file": "C030.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 656204800,
+        "size": 477627
+      }
+    },
+    {
+      "id": "C031",
+      "lighting": "daylight",
+      "expected": "greenleft",
+      "box": [
+        711,
+        169,
+        825,
+        204
+      ],
+      "search_window": [
+        597,
+        134,
+        939,
+        239
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_2.tar/./d_validation_1920_1080_daylight_2/15712283.json/1",
+      "rank": "0028d2b82b40705c8bf269b932b235072dd4cd25740d622ffe959525f8128d37",
+      "sha256": "b0a57f9fd15d40fa69f6938ba9c7aac64092af4b1b4a36814bfa7af1296aca07",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.162406015037594,
+      "file": "C031.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_2.tar",
+        "offset": 4621260800,
+        "size": 914990
+      }
+    },
+    {
+      "id": "C032",
+      "lighting": "daylight",
+      "expected": "greenleft",
+      "box": [
+        648,
+        372,
+        715,
+        392
+      ],
+      "search_window": [
+        581,
+        352,
+        782,
+        412
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01064271.json/1",
+      "rank": "002f9bec22124816dcea732fa81f7eeb444c623c21988c30f3e063ee1bde5b57",
+      "sha256": "451fa2ca1a45480be9d0c23fe3f12465d34e39b5a04a46bc5c9de2388c744c10",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.13880597014925372,
+      "file": "C032.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 911968256,
+        "size": 224569
+      }
+    },
+    {
+      "id": "C033",
+      "lighting": "daylight",
+      "expected": "greenleft",
+      "box": [
+        735,
+        142,
+        836,
+        185
+      ],
+      "search_window": [
+        634,
+        99,
+        937,
+        228
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01190596.json/0",
+      "rank": "004a0032914946b63080190ec5adeb2d8adc9c129b2dc4a7d55cda7a200409ff",
+      "sha256": "cec7d96efdd19041b130afabcc431527c313bb6a4364dbf4dfbbc8fb8b7f8ad3",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.35758692148284593,
+      "file": "C033.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 384601088,
+        "size": 295377
+      }
+    },
+    {
+      "id": "C034",
+      "lighting": "daylight",
+      "expected": "greenleft",
+      "box": [
+        613,
+        161,
+        690,
+        182
+      ],
+      "search_window": [
+        536,
+        140,
+        767,
+        203
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01045211.json/5",
+      "rank": "00abe4440138548d224529c245786905159a6860842ea3d62804a7359f201e3b",
+      "sha256": "688e4704bd12a7f08118cd0016c2eff1a1897976b9e3bf53bf9acf066bc8df1e",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.22572665429808286,
+      "file": "C034.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 10374144,
+        "size": 239391
+      }
+    },
+    {
+      "id": "C035",
+      "lighting": "daylight",
+      "expected": "greenleft",
+      "box": [
+        345,
+        188,
+        437,
+        220
+      ],
+      "search_window": [
+        253,
+        156,
+        529,
+        252
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_2.tar/./d_validation_1920_1080_daylight_2/14455394.json/3",
+      "rank": "00b2a9e2b5305d11c797b31cd3f138e9fb1a43887db00bc17dd3aa8096873d47",
+      "sha256": "bb05439fe4a96d638979108a040cc185033f5bc43f5299c721995d7e331f3b5d",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.22282608695652173,
+      "file": "C035.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_2.tar",
+        "offset": 6713164288,
+        "size": 434062
+      }
+    },
+    {
+      "id": "C036",
+      "lighting": "daylight",
+      "expected": "greenleft",
+      "box": [
+        767,
+        122,
+        835,
+        143
+      ],
+      "search_window": [
+        699,
+        101,
+        903,
+        164
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01091281.json/6",
+      "rank": "00bced52dc3ee3b74cc720f04b91957d73e2bc25ab14c10aed7f742a0971d70b",
+      "sha256": "f0ce522913a574e0c89883a0a58c00f7a87f7ed46a463974522d369d62e8905b",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.3648459383753501,
+      "file": "C036.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 4966664192,
+        "size": 170450
+      }
+    },
+    {
+      "id": "C037",
+      "lighting": "daylight",
+      "expected": "greenleft",
+      "box": [
+        1152,
+        18,
+        1277,
+        64
+      ],
+      "search_window": [
+        1027,
+        0,
+        1402,
+        110
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/14633297.json/3",
+      "rank": "00e3ecb1cab3a31e993c807a77f860b0719417154e08f933a38bda15c7cb9a91",
+      "sha256": "fe9dcbc0a4fe7e994314d2e221a1c4a49d09e93647d5bedf8932b4ead6f6ccfa",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.5267826086956522,
+      "file": "C037.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 4792490496,
+        "size": 422537
+      }
+    },
+    {
+      "id": "C038",
+      "lighting": "daylight",
+      "expected": "greenleft",
+      "box": [
+        1776,
+        186,
+        1843,
+        208
+      ],
+      "search_window": [
+        1709,
+        164,
+        1910,
+        230
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_2.tar/./d_validation_1920_1080_daylight_2/13729006.json/4",
+      "rank": "010c274626c87e2792957e99f8a3f6b26018ba8107f2b9c1b7268e1644509aa4",
+      "sha256": "91399f19724d4dd7eb94fa862a078103d174524b83d29b5fe9374e1dac2d6729",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.11465400271370421,
+      "file": "C038.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_2.tar",
+        "offset": 3989204480,
+        "size": 540768
+      }
+    },
+    {
+      "id": "C039",
+      "lighting": "daylight",
+      "expected": "greenleft",
+      "box": [
+        899,
+        274,
+        993,
+        301
+      ],
+      "search_window": [
+        805,
+        247,
+        1087,
+        328
+      ],
+      "source_id": "Validation/c_validation_1920_1200_daylight_1.tar/./c_validation_1920_1200_daylight_1/s01619198.json/1",
+      "rank": "013bb1279e33d05346ad760ba282aeca72129a4f91f52b402387f47168e1649d",
+      "sha256": "7fa95c7b99b6650f722b69fa9a3f3fe70ecd66924e1562a9ee6ed2be9826b98e",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.12923561859732072,
+      "file": "C039.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_daylight_1.tar",
+        "offset": 1910901248,
+        "size": 420868
+      }
+    },
+    {
+      "id": "C040",
+      "lighting": "daylight",
+      "expected": "greenleft",
+      "box": [
+        955,
+        85,
+        1026,
+        115
+      ],
+      "search_window": [
+        884,
+        55,
+        1097,
+        145
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01123446.json/2",
+      "rank": "01577363edb9a3dcec134df1d9a72cca4863d57efb02d7b7146efeeb5f0b890e",
+      "sha256": "95954227e881b52c1600b7fb67a7ccee048a415a3c46177b9d84f8f6a54634c5",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.3215962441314554,
+      "file": "C040.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 1564476416,
+        "size": 275481
+      }
+    },
+    {
+      "id": "C041",
+      "lighting": "daylight",
+      "expected": "redleft",
+      "box": [
+        561,
+        201,
+        636,
+        234
+      ],
+      "search_window": [
+        486,
+        168,
+        711,
+        267
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_2.tar/./d_validation_1920_1080_daylight_2/13812916.json/2",
+      "rank": "000b29254d1cc357f08f65646b8ad3e5cad6dfc201d04d28bffd1dbe0f54398c",
+      "sha256": "ba33e96099a0b3fb69a0f3d59ed61b07211a7645c89120a260163178f24d1e98",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.2492929292929293,
+      "file": "C041.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_2.tar",
+        "offset": 5288732672,
+        "size": 1092870
+      }
+    },
+    {
+      "id": "C042",
+      "lighting": "daylight",
+      "expected": "redleft",
+      "box": [
+        949,
+        0,
+        1124,
+        68
+      ],
+      "search_window": [
+        774,
+        0,
+        1299,
+        136
+      ],
+      "source_id": "Validation/c_validation_1920_1200_daylight_1.tar/./c_validation_1920_1200_daylight_1/s01487216.json/1",
+      "rank": "00447df0ed368ce67461ed207d34f8d025fd163a46d052d05ffb01c6334fcc60",
+      "sha256": "8e67bb59bbd5a4ff759b76ce7f65aaf5a57cd7827d3e2903111e797385026532",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.06,
+      "file": "C042.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_daylight_1.tar",
+        "offset": 3402994176,
+        "size": 700996
+      }
+    },
+    {
+      "id": "C043",
+      "lighting": "daylight",
+      "expected": "redleft",
+      "box": [
+        1033,
+        299,
+        1126,
+        329
+      ],
+      "search_window": [
+        940,
+        269,
+        1219,
+        359
+      ],
+      "source_id": "Validation/c_validation_1920_1200_daylight_1.tar/./c_validation_1920_1200_daylight_1/s01339586.json/1",
+      "rank": "00f9897f4760203fba52b3ef98696aa34842f6257667b5069f116faca6af23a5",
+      "sha256": "835eeffc70e7be13d6eacd9535849afbfe2c6bb2df1b3480363e944abffa02fb",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.0989247311827957,
+      "file": "C043.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_daylight_1.tar",
+        "offset": 7502440960,
+        "size": 734491
+      }
+    },
+    {
+      "id": "C044",
+      "lighting": "daylight",
+      "expected": "redleft",
+      "box": [
+        1231,
+        297,
+        1302,
+        319
+      ],
+      "search_window": [
+        1160,
+        275,
+        1373,
+        341
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/13868155.json/6",
+      "rank": "01410838053ef1d1d056dfc805be36f24c5e8a81ff86ca49fbb725d01e80c771",
+      "sha256": "23f7a69b7e2f920af19419baec6ded5a047b0d0dfd8d2cd35a2032827e7649a1",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.10435339308578745,
+      "file": "C044.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 1380405760,
+        "size": 771345
+      }
+    },
+    {
+      "id": "C045",
+      "lighting": "daylight",
+      "expected": "redleft",
+      "box": [
+        547,
+        162,
+        622,
+        204
+      ],
+      "search_window": [
+        472,
+        120,
+        697,
+        246
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/14503604.json/5",
+      "rank": "017d132bf4db7b00c04267c174d311fe79f646813c67b307560d95b232c31b83",
+      "sha256": "32b82283fdbf2056b278f9b9fc9eb5ae1eddd70aa766c392360bc2b7e298a11f",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.45555555555555555,
+      "file": "C045.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 2923531264,
+        "size": 168166
+      }
+    },
+    {
+      "id": "C046",
+      "lighting": "daylight",
+      "expected": "redleft",
+      "box": [
+        664,
+        30,
+        730,
+        51
+      ],
+      "search_window": [
+        598,
+        9,
+        796,
+        72
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_2.tar/./c_validation_1280_720_daylight_2/s01421834.json/2",
+      "rank": "01d6865414fa21b892be0817ac6989dafba30b314fc088ffc4e3d44cab0aafcc",
+      "sha256": "114ddb36a9ceb294c6c648eae2f24b581ce49a8d2a3386015b6384c72e253f50",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.3795093795093795,
+      "file": "C046.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_2.tar",
+        "offset": 6081944576,
+        "size": 297352
+      }
+    },
+    {
+      "id": "C047",
+      "lighting": "daylight",
+      "expected": "redleft",
+      "box": [
+        331,
+        9,
+        430,
+        60
+      ],
+      "search_window": [
+        232,
+        0,
+        529,
+        111
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_1.tar/./c_validation_1280_720_daylight_1/s01293719.json/0",
+      "rank": "02e7c43800936216ac4315ec7c5b89301085ed536f84fcc5c647b9d24d4e4cf2",
+      "sha256": "9a82e05654caa556dcbf184b86997ccd75b0fcda2709e73d9c3f41cab2bd5d86",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.47237076648841353,
+      "file": "C047.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_1.tar",
+        "offset": 3404857344,
+        "size": 212827
+      }
+    },
+    {
+      "id": "C048",
+      "lighting": "daylight",
+      "expected": "redleft",
+      "box": [
+        399,
+        37,
+        501,
+        63
+      ],
+      "search_window": [
+        297,
+        11,
+        603,
+        89
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_2.tar/./c_validation_1280_720_daylight_2/s01506209.json/6",
+      "rank": "0310a4d606870db9b5198d521c0a402146cb8b0ad18ff49cf46a67eb9c5f4842",
+      "sha256": "95f5d11650c9dcf365e9531514c3fd5fe9e91660a0f61ad61347596a744646de",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.18099547511312217,
+      "file": "C048.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_2.tar",
+        "offset": 4202108416,
+        "size": 254259
+      }
+    },
+    {
+      "id": "C049",
+      "lighting": "daylight",
+      "expected": "redleft",
+      "box": [
+        642,
+        106,
+        775,
+        138
+      ],
+      "search_window": [
+        509,
+        74,
+        908,
+        170
+      ],
+      "source_id": "Validation/d_validation_1920_1080_daylight_1.tar/./d_validation_1920_1080_daylight_1/15186623.json/3",
+      "rank": "03355a4695f18e67e566dfba8583912e4978976f2966cf7596b51d89bcc23de4",
+      "sha256": "b9e3244a63a6896525e4e22fe6da3c7d0ea3a61d1b8c6febfd9e22d1dd178c7e",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.12359022556390978,
+      "file": "C049.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_daylight_1.tar",
+        "offset": 1013381120,
+        "size": 529721
+      }
+    },
+    {
+      "id": "C050",
+      "lighting": "daylight",
+      "expected": "redleft",
+      "box": [
+        198,
+        101,
+        272,
+        121
+      ],
+      "search_window": [
+        124,
+        81,
+        346,
+        141
+      ],
+      "source_id": "Validation/c_validation_1280_720_daylight_2.tar/./c_validation_1280_720_daylight_2/s01498158.json/5",
+      "rank": "034686326aa69517dfaec6bfa0812435f275f91aad91878fa73a6b8925632579",
+      "sha256": "4f46972f795198db49094d822b12237a2c0ce622db886af60d3bf9fdd2f1bcea",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.23445945945945945,
+      "file": "C050.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_daylight_2.tar",
+        "offset": 3094765568,
+        "size": 247208
+      }
+    },
+    {
+      "id": "C051",
+      "lighting": "night",
+      "expected": "red",
+      "box": [
+        505,
+        160,
+        643,
+        191
+      ],
+      "search_window": [
+        367,
+        129,
+        781,
+        222
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15694032.json/2",
+      "rank": "00fe4bfcde8106bf12133fef6fe3c733d671803d780c08ab76775b107c78a559",
+      "sha256": "1bbc73f42dcc58273be7f4c36cd51b377161041c31b00cee321b00510fa27372",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.4329125759700795,
+      "file": "C051.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 48903680,
+        "size": 765392
+      }
+    },
+    {
+      "id": "C052",
+      "lighting": "night",
+      "expected": "red",
+      "box": [
+        139,
+        67,
+        226,
+        111
+      ],
+      "search_window": [
+        52,
+        23,
+        313,
+        155
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01377546.json/2",
+      "rank": "046d5b29f46ae1d2763331925362f5eaa0b4bb025574baa106ca5ce8f2ee97cf",
+      "sha256": "ee951df4bdd133c71238db8bbdd7bf8fc3634eaac2e9fb265627556e4774af6d",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.23746081504702193,
+      "file": "C052.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 22133248,
+        "size": 199527
+      }
+    },
+    {
+      "id": "C053",
+      "lighting": "night",
+      "expected": "red",
+      "box": [
+        921,
+        229,
+        989,
+        258
+      ],
+      "search_window": [
+        853,
+        200,
+        1057,
+        287
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15476291.json/5",
+      "rank": "09643d15a22dc96809081456f2f0655afaf90d2899f2fe580f06d1a9f886f78b",
+      "sha256": "8ff4cc55ceeabd36ae564fa9b44b0460684c2aec7403b7e47d27a0fae3e49c54",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.7718052738336714,
+      "file": "C053.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 245681152,
+        "size": 703936
+      }
+    },
+    {
+      "id": "C054",
+      "lighting": "night",
+      "expected": "red",
+      "box": [
+        836,
+        401,
+        904,
+        424
+      ],
+      "search_window": [
+        768,
+        378,
+        972,
+        447
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15307482.json/5",
+      "rank": "0a689e53d4e9654b127c243c082b559610d701eb8520a601bca7ed0882925032",
+      "sha256": "20606c6968eed508b8c86136d6c2e5400f401ee8bd323efa8e44ab9d8049fc3a",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.3657289002557545,
+      "file": "C054.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 284648960,
+        "size": 295455
+      }
+    },
+    {
+      "id": "C055",
+      "lighting": "night",
+      "expected": "red",
+      "box": [
+        486,
+        111,
+        555,
+        138
+      ],
+      "search_window": [
+        417,
+        84,
+        624,
+        165
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01378556.json/4",
+      "rank": "13a37c952a6813c006bcd523802e6c3438305ec0a0de7ce8e99c46e6ce9d25e7",
+      "sha256": "70de5eb6926a09f681bc4c9a131b8df7a44335dde7b67bfdaaeb22b885653ff1",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.5104669887278583,
+      "file": "C055.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 16568832,
+        "size": 216764
+      }
+    },
+    {
+      "id": "C056",
+      "lighting": "night",
+      "expected": "red",
+      "box": [
+        439,
+        49,
+        553,
+        90
+      ],
+      "search_window": [
+        325,
+        8,
+        667,
+        131
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01375493.json/4",
+      "rank": "144536a66ee24154a96bcbe894d52d57b7449c9c3a2337e574f6907cd72fd3d3",
+      "sha256": "4bbb5f0988f3a95daef4a357f7ffd0c46179029b9754cc02cc1837ada5ca60ed",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.8906718014548567,
+      "file": "C056.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 4199424,
+        "size": 234161
+      }
+    },
+    {
+      "id": "C057",
+      "lighting": "night",
+      "expected": "red",
+      "box": [
+        730,
+        76,
+        841,
+        116
+      ],
+      "search_window": [
+        619,
+        36,
+        952,
+        156
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/a16221082.json/1",
+      "rank": "1572062c8c8689dffdcfc934d4eab8707934fc7b7e46f33c4ae715b91e986eb1",
+      "sha256": "580da4e6cb6e093f6ca9115db52c7d00f53da7a8ecb789ba186c74faf37e4c7b",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.6549549549549549,
+      "file": "C057.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 478269440,
+        "size": 798598
+      }
+    },
+    {
+      "id": "C058",
+      "lighting": "night",
+      "expected": "red",
+      "box": [
+        99,
+        134,
+        182,
+        160
+      ],
+      "search_window": [
+        16,
+        108,
+        265,
+        186
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15924565.json/7",
+      "rank": "17ade13d292a227324b49a867a99e887f3c3443a18abb30b9afe209f3098755e",
+      "sha256": "f75a711f810850a6e0017aa426f4e9bde3ad22330d654b41697372026d8e01ee",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.3897126969416126,
+      "file": "C058.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 210005504,
+        "size": 870739
+      }
+    },
+    {
+      "id": "C059",
+      "lighting": "night",
+      "expected": "red",
+      "box": [
+        692,
+        146,
+        777,
+        172
+      ],
+      "search_window": [
+        607,
+        120,
+        862,
+        198
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/a16221081.json/2",
+      "rank": "1ab8e9f5d77d0a851c9b67f8d591c61c6adfef68d4b673ce8cc5f1f1ac1765ef",
+      "sha256": "4849b2281c646c67ca68922b1c618b69af6b58792ce54fcbe3523608e8d69eca",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.6271493212669683,
+      "file": "C059.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 76769792,
+        "size": 747064
+      }
+    },
+    {
+      "id": "C060",
+      "lighting": "night",
+      "expected": "red",
+      "box": [
+        510,
+        152,
+        643,
+        190
+      ],
+      "search_window": [
+        377,
+        114,
+        776,
+        228
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15694031.json/2",
+      "rank": "1fea8b8a51d7b974634fac0c59fa4897020c82b4bd560735e64a2311343950ab",
+      "sha256": "865d57407d725dc277c6f03f2c1ccb0ba7a91b420720cae903790770925e72e3",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.41452314998021367,
+      "file": "C060.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 256999936,
+        "size": 743974
+      }
+    },
+    {
+      "id": "C061",
+      "lighting": "night",
+      "expected": "yellow",
+      "box": [
+        1528,
+        241,
+        1625,
+        286
+      ],
+      "search_window": [
+        1431,
+        196,
+        1722,
+        331
+      ],
+      "source_id": "Validation/c_validation_1920_1200_night_1.tar/./c_validation_1920_1200_night_1/s01333760.json/2",
+      "rank": "16a4ea99b7109e4fee4183ebf62e7c36cbc87fb7274da4eb410e86e572509436",
+      "sha256": "fea5e23211a3e583ee45f4f4762ddbd25ea80cebe5ef06e7bc30154687eaa221",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.12508591065292096,
+      "file": "C061.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_night_1.tar",
+        "offset": 4679168,
+        "size": 339580
+      }
+    },
+    {
+      "id": "C062",
+      "lighting": "night",
+      "expected": "yellow",
+      "box": [
+        1280,
+        314,
+        1370,
+        353
+      ],
+      "search_window": [
+        1190,
+        275,
+        1460,
+        392
+      ],
+      "source_id": "Validation/c_validation_1920_1200_night_1.tar/./c_validation_1920_1200_night_1/s01333779.json/2",
+      "rank": "2fd73cb6f4fc89f5224f3ea89b278b6e5f98ba79980a853687751f82c51e65e1",
+      "sha256": "cb5571fda9de15f850d9d9d9a6ea1f589fbf0461fbf8e8c93f00f740db238672",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.20655270655270655,
+      "file": "C062.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_night_1.tar",
+        "offset": 28244992,
+        "size": 330499
+      }
+    },
+    {
+      "id": "C063",
+      "lighting": "night",
+      "expected": "yellow",
+      "box": [
+        515,
+        0,
+        683,
+        70
+      ],
+      "search_window": [
+        347,
+        0,
+        851,
+        140
+      ],
+      "source_id": "Validation/c_validation_1920_1200_night_1.tar/./c_validation_1920_1200_night_1/s01380375.json/0",
+      "rank": "334e0656d8f78c1fdca0328413bcfd4cc437de161f1d00e3d6faf3fe636dd821",
+      "sha256": "5570b217b8aa61316118e701bd50729057ccbfc374a6d43373c97e79e7c53062",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.11947278911564625,
+      "file": "C063.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_night_1.tar",
+        "offset": 5397504,
+        "size": 364032
+      }
+    },
+    {
+      "id": "C064",
+      "lighting": "night",
+      "expected": "yellow",
+      "box": [
+        860,
+        169,
+        968,
+        200
+      ],
+      "search_window": [
+        752,
+        138,
+        1076,
+        231
+      ],
+      "source_id": "Validation/c_validation_1920_1200_night_1.tar/./c_validation_1920_1200_night_1/s01380255.json/1",
+      "rank": "369f0ffe04e28451b68ffcc0fb24288b31b6aab2dddce6603135a3399070c3b1",
+      "sha256": "139abec433e0e863fd9380ae68bb6dff6b32bdfebc717b993c9fd5232bbd87f3",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.13859020310633213,
+      "file": "C064.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_night_1.tar",
+        "offset": 18424320,
+        "size": 310235
+      }
+    },
+    {
+      "id": "C065",
+      "lighting": "night",
+      "expected": "yellow",
+      "box": [
+        770,
+        227,
+        862,
+        264
+      ],
+      "search_window": [
+        678,
+        190,
+        954,
+        301
+      ],
+      "source_id": "Validation/c_validation_1920_1200_night_1.tar/./c_validation_1920_1200_night_1/s01379861.json/2",
+      "rank": "60a269c0862609427665d9e66963907158bc21ca0656c2178e3038168a5b5924",
+      "sha256": "b26988e4ecc86cd21eb36e02d5c542df4271ecb224bdce65fe6727227c9b9193",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.349882491186839,
+      "file": "C065.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_night_1.tar",
+        "offset": 13234176,
+        "size": 318344
+      }
+    },
+    {
+      "id": "C066",
+      "lighting": "night",
+      "expected": "yellow",
+      "box": [
+        936,
+        394,
+        1001,
+        422
+      ],
+      "search_window": [
+        871,
+        366,
+        1066,
+        450
+      ],
+      "source_id": "Validation/c_validation_1920_1200_night_1.tar/./c_validation_1920_1200_night_1/s01333776.json/2",
+      "rank": "64c10948d260bd796ba396d44706a0796ff4b3d9f690f639d0c0b8fd4156e12a",
+      "sha256": "08dcc4bc8fb1fb909c4b0ef714df7c3ece8e499427821cb9ecf74514e9a464dc",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.21703296703296704,
+      "file": "C066.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_night_1.tar",
+        "offset": 11166720,
+        "size": 318909
+      }
+    },
+    {
+      "id": "C067",
+      "lighting": "night",
+      "expected": "yellow",
+      "box": [
+        996,
+        375,
+        1070,
+        403
+      ],
+      "search_window": [
+        922,
+        347,
+        1144,
+        431
+      ],
+      "source_id": "Validation/c_validation_1920_1200_night_1.tar/./c_validation_1920_1200_night_1/s01333778.json/2",
+      "rank": "66a89205b8dfa3316b6f06c15167ec76a8f6d56efc1ae6dcbdd171bf42472a2f",
+      "sha256": "99f791f01d0e83f4d5e5f171d255d19d8cd472e1602cfca181e91e2a660c7882",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.111003861003861,
+      "file": "C067.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_night_1.tar",
+        "offset": 19093504,
+        "size": 320187
+      }
+    },
+    {
+      "id": "C068",
+      "lighting": "night",
+      "expected": "yellow",
+      "box": [
+        1011,
+        199,
+        1102,
+        228
+      ],
+      "search_window": [
+        920,
+        170,
+        1193,
+        257
+      ],
+      "source_id": "Validation/c_validation_1920_1200_night_1.tar/./c_validation_1920_1200_night_1/s01379329.json/2",
+      "rank": "66f37cbb9e86d3289370e81edecd3697fdd4c43ab67b58284e4daf1e65eec373",
+      "sha256": "0d19ead39d1fce2b79d16eb3b3c0267f9c6070e7783a7a4439183e27d353f024",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.1599090564607806,
+      "file": "C068.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_night_1.tar",
+        "offset": 7172096,
+        "size": 309382
+      }
+    },
+    {
+      "id": "C069",
+      "lighting": "night",
+      "expected": "yellow",
+      "box": [
+        998,
+        95,
+        1086,
+        125
+      ],
+      "search_window": [
+        910,
+        65,
+        1174,
+        155
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15924581.json/3",
+      "rank": "6e2c387ac61c0714a2a8e41f363eb211f108c1e9305d79e45d62458f9faf1045",
+      "sha256": "f3e9309767bccf4beceb2f1434cd3776f4863dbbeb02082c6efd2248b03b27b2",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.5257575757575758,
+      "file": "C069.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 132734976,
+        "size": 766820
+      }
+    },
+    {
+      "id": "C070",
+      "lighting": "night",
+      "expected": "yellow",
+      "box": [
+        909,
+        270,
+        974,
+        291
+      ],
+      "search_window": [
+        844,
+        249,
+        1039,
+        312
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15483925.json/9",
+      "rank": "759e002f60c60f342aa96a595b1a67ade3720f4c4ddf45a01e6251de76acacc3",
+      "sha256": "820cc44fe5854a2c6d3204bd5432f3a7df3367d7364e3a9371cff166eeb8631d",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.9326007326007326,
+      "file": "C070.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 211467264,
+        "size": 567036
+      }
+    },
+    {
+      "id": "C071",
+      "lighting": "night",
+      "expected": "green",
+      "box": [
+        683,
+        175,
+        750,
+        204
+      ],
+      "search_window": [
+        616,
+        146,
+        817,
+        233
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15483721.json/9",
+      "rank": "00550fa6a88230db93df39d8ba4997cbbea5ca378dec4773f1ff0bd6cdee9561",
+      "sha256": "3484ea38675fca31d52ba27599773c9fef866a9a60924530f8485d592edd08e2",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.5898095728255275,
+      "file": "C071.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 383907840,
+        "size": 634603
+      }
+    },
+    {
+      "id": "C072",
+      "lighting": "night",
+      "expected": "green",
+      "box": [
+        893,
+        0,
+        1026,
+        33
+      ],
+      "search_window": [
+        760,
+        0,
+        1159,
+        66
+      ],
+      "source_id": "Validation/c_validation_1920_1200_night_1.tar/./c_validation_1920_1200_night_1/s01341976.json/1",
+      "rank": "01309b4f7dc1d7ec1aaaa9c40b6d2519def415d9f434aded0c4db02a04b1c0c7",
+      "sha256": "0012179b36c45c9f3616b0d70e650a511d8dbeb0e1c7e2a5c4e2999d8b2c8a42",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.1321485532011848,
+      "file": "C072.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_night_1.tar",
+        "offset": 3235840,
+        "size": 425384
+      }
+    },
+    {
+      "id": "C073",
+      "lighting": "night",
+      "expected": "green",
+      "box": [
+        1089,
+        284,
+        1178,
+        311
+      ],
+      "search_window": [
+        1000,
+        257,
+        1267,
+        338
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15309017.json/1",
+      "rank": "045e4a97969a4e373b893efb60b89423e6e67e0f2de0ab1dc835239533910454",
+      "sha256": "e6508ae4ee18a6b0a4fe84c5d8c20cc3840c71d5594c41522d78cd1926219053",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.31585518102372034,
+      "file": "C073.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 200186880,
+        "size": 355972
+      }
+    },
+    {
+      "id": "C074",
+      "lighting": "night",
+      "expected": "green",
+      "box": [
+        1247,
+        284,
+        1343,
+        310
+      ],
+      "search_window": [
+        1151,
+        258,
+        1439,
+        336
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15309040.json/1",
+      "rank": "05534e5ce2ee1b341ed4afe73290f61d9eebd55a25452f181719b6b804aa9c1e",
+      "sha256": "2eb1069985fa5ec5c072bde0ba60080968fee01fbddc371ca3024318015b1557",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.2832532051282051,
+      "file": "C074.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 449863680,
+        "size": 278402
+      }
+    },
+    {
+      "id": "C075",
+      "lighting": "night",
+      "expected": "green",
+      "box": [
+        94,
+        176,
+        179,
+        214
+      ],
+      "search_window": [
+        9,
+        138,
+        264,
+        252
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15302755.json/6",
+      "rank": "061448d38320150d5208eecac71733bcee29ce56e58925a06aa636f7a2a3a2d1",
+      "sha256": "d5716ca9faac01938284a6016babae9afbb7311a8fbed438ef57f0a51662fff8",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.11517027863777089,
+      "file": "C075.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 454208512,
+        "size": 258040
+      }
+    },
+    {
+      "id": "C076",
+      "lighting": "night",
+      "expected": "green",
+      "box": [
+        714,
+        308,
+        796,
+        333
+      ],
+      "search_window": [
+        632,
+        283,
+        878,
+        358
+      ],
+      "source_id": "Validation/c_validation_1920_1200_night_1.tar/./c_validation_1920_1200_night_1/s01333534.json/2",
+      "rank": "08d1b750468e3abf1aaad653616b014fa1af985548c074be60490c1b3af22faa",
+      "sha256": "aaf84adc99586f948f7e4f51eecb4cc2ea0f0dbeb7892d6def4d829c13622856",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.09902439024390244,
+      "file": "C076.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1920_1200_night_1.tar",
+        "offset": 389120,
+        "size": 365013
+      }
+    },
+    {
+      "id": "C077",
+      "lighting": "night",
+      "expected": "green",
+      "box": [
+        830,
+        224,
+        931,
+        250
+      ],
+      "search_window": [
+        729,
+        198,
+        1032,
+        276
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15674538.json/2",
+      "rank": "098c8fe0e40f83a5fb3b9d714cc21bad41db2aa635b30a01866512f00a4a1790",
+      "sha256": "b64c8848fb407550eb9338f08a654882beba98f493a92dfd7a184084d22d3fa6",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.5567402894135567,
+      "file": "C077.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 103308288,
+        "size": 611988
+      }
+    },
+    {
+      "id": "C078",
+      "lighting": "night",
+      "expected": "green",
+      "box": [
+        636,
+        72,
+        757,
+        112
+      ],
+      "search_window": [
+        515,
+        32,
+        878,
+        152
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15675955.json/1",
+      "rank": "0be17e6031706dac627c884ec5dda1a8dadce39f3fa224ff0af92a238f4bccbe",
+      "sha256": "b180d633bb4dda407a41548c509e0c9b134ca2e2f8c7e2bada15780d5e0d682d",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.42458677685950413,
+      "file": "C078.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 509198848,
+        "size": 710353
+      }
+    },
+    {
+      "id": "C079",
+      "lighting": "night",
+      "expected": "green",
+      "box": [
+        906,
+        272,
+        983,
+        297
+      ],
+      "search_window": [
+        829,
+        247,
+        1060,
+        322
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15302758.json/2",
+      "rank": "0c7ebfd89d6365e085a117bd09d1076d27637923b533f1b217f07460c730add0",
+      "sha256": "cc7093bf6c5f3d79c02c8cc2688293d4bd8274e5591cedc94d8941f7ef35ccc4",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.18961038961038962,
+      "file": "C079.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 150374912,
+        "size": 272009
+      }
+    },
+    {
+      "id": "C080",
+      "lighting": "night",
+      "expected": "green",
+      "box": [
+        1153,
+        43,
+        1264,
+        84
+      ],
+      "search_window": [
+        1042,
+        2,
+        1375,
+        125
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15483724.json/7",
+      "rank": "0ead0bac12a9a68991409622b9b999f19bf4fd5bff5ca6ea70c49840ba954519",
+      "sha256": "b72d2a93838f9e02bc4d5272534a024ba727558402374ce8106ac36f9d9840ca",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.5185673478356405,
+      "file": "C080.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 507362304,
+        "size": 646584
+      }
+    },
+    {
+      "id": "C081",
+      "lighting": "night",
+      "expected": "greenleft",
+      "box": [
+        1082,
+        98,
+        1243,
+        163
+      ],
+      "search_window": [
+        921,
+        33,
+        1404,
+        228
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15483824.json/2",
+      "rank": "0190da8d5a7e0413cef56abfaf0ada7f98697e219d86bba393b3b1fd1954be06",
+      "sha256": "9efa858f6b2ddc33598e8cefacb65cb9d1e20fb613bc979bfde1e66ccc737ad6",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.6635451505016723,
+      "file": "C081.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 504184832,
+        "size": 613945
+      }
+    },
+    {
+      "id": "C082",
+      "lighting": "night",
+      "expected": "greenleft",
+      "box": [
+        1263,
+        217,
+        1349,
+        240
+      ],
+      "search_window": [
+        1177,
+        194,
+        1435,
+        263
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15483822.json/3",
+      "rank": "2529fd000815b766696ec4f07430a9bb2db6e865b22a3fa6eae100fac56ff1a8",
+      "sha256": "e4ab135d920183d76b7fbbdeeaa50826dcfa14866a5d99bab939e236a88b9cb7",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.5819009100101112,
+      "file": "C082.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 67995648,
+        "size": 629682
+      }
+    },
+    {
+      "id": "C083",
+      "lighting": "night",
+      "expected": "greenleft",
+      "box": [
+        580,
+        86,
+        704,
+        139
+      ],
+      "search_window": [
+        456,
+        33,
+        828,
+        192
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01544379.json/0",
+      "rank": "3092fb657ba52009796fb52087b63526941e7b1b4439177c9fee657a07c8438f",
+      "sha256": "20f1b8a7f1b4ebcbd76d1f1fdb022c765e6f4d4a4b8c21a136a769294f2f53ad",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.6556603773584906,
+      "file": "C083.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 26795008,
+        "size": 219283
+      }
+    },
+    {
+      "id": "C084",
+      "lighting": "night",
+      "expected": "greenleft",
+      "box": [
+        510,
+        0,
+        626,
+        22
+      ],
+      "search_window": [
+        394,
+        0,
+        742,
+        44
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01374533.json/2",
+      "rank": "7a679434456a9611bd205b77daba1e89494c371c33547c76a2c5ddc7ffe41024",
+      "sha256": "e62831703922478662ac7fd175beb9643256eb6587c520bf0e7a7823fc9dbd3f",
+      "size_tier": 0,
+      "visible_lamp_fraction": 1.0,
+      "file": "C084.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 9884672,
+        "size": 211044
+      }
+    },
+    {
+      "id": "C085",
+      "lighting": "night",
+      "expected": "greenleft",
+      "box": [
+        502,
+        83,
+        577,
+        118
+      ],
+      "search_window": [
+        427,
+        48,
+        652,
+        153
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01542345.json/4",
+      "rank": "80ff30c67d6002d3009501ee8ce0dc7c2fef1daa4f5362214f7715f1715c299a",
+      "sha256": "9d44581652e139ca31c42e1bcc2bbfbe17d80ddb80992998c6daa7c70ecbd595",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.8697142857142857,
+      "file": "C085.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 126669312,
+        "size": 186487
+      }
+    },
+    {
+      "id": "C086",
+      "lighting": "night",
+      "expected": "greenleft",
+      "box": [
+        759,
+        20,
+        831,
+        51
+      ],
+      "search_window": [
+        687,
+        0,
+        903,
+        82
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01375472.json/2",
+      "rank": "87d06e441f29b3a24ba74ba0dfb57a4dee1880ee6ef34d3ca77d618dc0c35548",
+      "sha256": "191fdd62d98b693c089ba109fa1fecc6228af2c2c9bed417052a2c17bd4c07a9",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.8163082437275986,
+      "file": "C086.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 1102848,
+        "size": 214503
+      }
+    },
+    {
+      "id": "C087",
+      "lighting": "night",
+      "expected": "greenleft",
+      "box": [
+        507,
+        196,
+        594,
+        228
+      ],
+      "search_window": [
+        420,
+        164,
+        681,
+        260
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01544339.json/2",
+      "rank": "a07659b389383ff0bbbce06e98996b4da5db61ca5188a1927a55c3ec3936ed8b",
+      "sha256": "e09d4ddfca09a59bb7dd5063391606b6f362bc7d7b882b1549f0072651084298",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.8642241379310345,
+      "file": "C087.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 132382720,
+        "size": 163490
+      }
+    },
+    {
+      "id": "C088",
+      "lighting": "night",
+      "expected": "greenleft",
+      "box": [
+        654,
+        138,
+        770,
+        181
+      ],
+      "search_window": [
+        538,
+        95,
+        886,
+        224
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01376533.json/2",
+      "rank": "c587e0c26077f5f4355f822d0eb8d89a290fe097ab6c0396086455f692bde3da",
+      "sha256": "c3b91706824e66db3844346b34d8aaa601100819979555270d738467adfa8189",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.33620689655172414,
+      "file": "C088.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 133254656,
+        "size": 203545
+      }
+    },
+    {
+      "id": "C089",
+      "lighting": "night",
+      "expected": "greenleft",
+      "box": [
+        1084,
+        12,
+        1257,
+        64
+      ],
+      "search_window": [
+        911,
+        0,
+        1430,
+        116
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15483825.json/2",
+      "rank": "c739868692f0cd65ab5887f996d18cbcd3b2a67ae04776444b54ec71c1e857d3",
+      "sha256": "f899661cc9444a4cce1a149eeea08a08199f8406424e4fe8e20c4e976b1a9a3a",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.6846376167185416,
+      "file": "C089.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 12541952,
+        "size": 653287
+      }
+    },
+    {
+      "id": "C090",
+      "lighting": "night",
+      "expected": "greenleft",
+      "box": [
+        377,
+        184,
+        447,
+        217
+      ],
+      "search_window": [
+        307,
+        151,
+        517,
+        250
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01376534.json/6",
+      "rank": "f474f6d8553a48cbe1238a50cda71b65b66b3d76ce40b22921411eba9307d2f3",
+      "sha256": "7bae34b867c011673ba1ce72b11766277914ec8227af63c33361584962de4c6a",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.6363636363636364,
+      "file": "C090.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 67203072,
+        "size": 196280
+      }
+    },
+    {
+      "id": "C091",
+      "lighting": "night",
+      "expected": "redleft",
+      "box": [
+        461,
+        152,
+        527,
+        183
+      ],
+      "search_window": [
+        395,
+        121,
+        593,
+        214
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01377544.json/3",
+      "rank": "620174d8221664b0baf8794e1562659c0ae11d5fb5c448d3121495b7914031d0",
+      "sha256": "e8dcc2c22462edbe0bd2113077481d61ef96784889ba558927bee88f7689ebf2",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.8035190615835777,
+      "file": "C091.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 117146624,
+        "size": 206255
+      }
+    },
+    {
+      "id": "C092",
+      "lighting": "night",
+      "expected": "redleft",
+      "box": [
+        1029,
+        483,
+        1095,
+        506
+      ],
+      "search_window": [
+        963,
+        460,
+        1161,
+        529
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15315261.json/0",
+      "rank": "7fcc1b90de2524ee739f9bb7996b45df8024a9b6e889f58931323193ee15eced",
+      "sha256": "15b44dae92de204e4e08ae2a0f78fa50404fa407d98ae360c80730614df18d55",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.16403162055335968,
+      "file": "C092.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 505062912,
+        "size": 382138
+      }
+    },
+    {
+      "id": "C093",
+      "lighting": "night",
+      "expected": "redleft",
+      "box": [
+        460,
+        151,
+        525,
+        184
+      ],
+      "search_window": [
+        395,
+        118,
+        590,
+        217
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01377525.json/2",
+      "rank": "8ae82896169ceac2dbca36454eb30a426cff3d72c22b5d2a312b8efb2b026ff4",
+      "sha256": "cd8f7247d937ca7e9aa0cd49c27d4d7e72d9569499020062dda665e1b8146491",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.8083916083916084,
+      "file": "C093.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 148350464,
+        "size": 198775
+      }
+    },
+    {
+      "id": "C094",
+      "lighting": "night",
+      "expected": "redleft",
+      "box": [
+        1047,
+        443,
+        1120,
+        463
+      ],
+      "search_window": [
+        974,
+        423,
+        1193,
+        483
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15315262.json/1",
+      "rank": "f7dad1204f4cace17fef39969767a81c6df523f17739b8109449a04559e5b0fd",
+      "sha256": "4014ea772769e270430e4f59239c7116344e8881b5b864e9dbb4637d15fee636",
+      "size_tier": 0,
+      "visible_lamp_fraction": 0.2089041095890411,
+      "file": "C094.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 230582784,
+        "size": 343496
+      }
+    },
+    {
+      "id": "C095",
+      "lighting": "night",
+      "expected": "redleft",
+      "box": [
+        695,
+        160,
+        748,
+        185
+      ],
+      "search_window": [
+        642,
+        135,
+        801,
+        210
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01542395.json/5",
+      "rank": "0417b92bb7b181eb8b0fc0a86ea9c307d4bb53f7ea97740236d6fd749b28c457",
+      "sha256": "93d41069866b5cdd041db414d5cdf954ffd2e755439d623dd7127312cf9b05cd",
+      "size_tier": 1,
+      "visible_lamp_fraction": 0.6566037735849056,
+      "file": "C095.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 2007040,
+        "size": 197611
+      }
+    },
+    {
+      "id": "C096",
+      "lighting": "night",
+      "expected": "redleft",
+      "box": [
+        618,
+        340,
+        657,
+        355
+      ],
+      "search_window": [
+        579,
+        325,
+        696,
+        370
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01377483.json/2",
+      "rank": "0a75f27f7fab828301d55cf122cb6a6c4d1f2318988c7005f7863c007d6a73d8",
+      "sha256": "d37c3615dfb2912cdf6f8ed36d41bdd49546ed797acee4cb04cde0e7a3386e7f",
+      "size_tier": 1,
+      "visible_lamp_fraction": 0.7829059829059829,
+      "file": "C096.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 110668800,
+        "size": 168115
+      }
+    },
+    {
+      "id": "C097",
+      "lighting": "night",
+      "expected": "redleft",
+      "box": [
+        687,
+        344,
+        719,
+        356
+      ],
+      "search_window": [
+        655,
+        332,
+        751,
+        368
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01377511.json/3",
+      "rank": "1518fa5bf2920fd31a5cf6808fa1143fde7eaca2b7f58c57cefd3aaa6a54f549",
+      "sha256": "aa19bbc741186e22de0187580f9a1bc32558c7ddd4f0909689af0ad824fd2699",
+      "size_tier": 1,
+      "visible_lamp_fraction": 0.8151041666666666,
+      "file": "C097.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 79345152,
+        "size": 168024
+      }
+    },
+    {
+      "id": "C098",
+      "lighting": "night",
+      "expected": "redleft",
+      "box": [
+        687,
+        344,
+        718,
+        357
+      ],
+      "search_window": [
+        656,
+        331,
+        749,
+        370
+      ],
+      "source_id": "Validation/c_validation_1280_720_night_1.tar/./c_validation_1280_720_night_1/s01374504.json/3",
+      "rank": "1542a177f3fce39b439dce472d537c24f546d1543116936314679548418ce5e4",
+      "sha256": "c99ef6d370750821b1605090cb6be7e4c0b641bf5c43c9482a511a6ccff84e9a",
+      "size_tier": 1,
+      "visible_lamp_fraction": 0.8287841191066998,
+      "file": "C098.jpg",
+      "archive_member": {
+        "tar_basename": "c_validation_1280_720_night_1.tar",
+        "offset": 106700800,
+        "size": 168289
+      }
+    },
+    {
+      "id": "C099",
+      "lighting": "night",
+      "expected": "redleft",
+      "box": [
+        977,
+        435,
+        1002,
+        445
+      ],
+      "search_window": [
+        952,
+        425,
+        1027,
+        455
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15675975.json/2",
+      "rank": "1d9daa7211ef73468e0e7ec7110ba1e620a7599605d797e5f16109328e79e31a",
+      "sha256": "cb248282cc990b8d33901c3e65d9ff20797fe9cc2e541817b1df069a5fb4e814",
+      "size_tier": 1,
+      "visible_lamp_fraction": 0.664,
+      "file": "C099.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 437080064,
+        "size": 721138
+      }
+    },
+    {
+      "id": "C100",
+      "lighting": "night",
+      "expected": "redleft",
+      "box": [
+        1021,
+        428,
+        1049,
+        438
+      ],
+      "search_window": [
+        993,
+        418,
+        1077,
+        448
+      ],
+      "source_id": "Validation/d_validation_1920_1080_night_1.tar/./d_validation_1920_1080_night_1/15483923.json/8",
+      "rank": "25b2db3a5263086d3c33af6e43a3ea89416789b2e7e4130db409ae5ed45a863a",
+      "sha256": "8109dfd30631bcbcd0ed0f265752809102b9b7fa06d9c919c1e30138d60d04a0",
+      "size_tier": 1,
+      "visible_lamp_fraction": 0.6107142857142858,
+      "file": "C100.jpg",
+      "archive_member": {
+        "tar_basename": "d_validation_1920_1080_night_1.tar",
+        "offset": 441636864,
+        "size": 650070
+      }
+    }
+  ]
+}

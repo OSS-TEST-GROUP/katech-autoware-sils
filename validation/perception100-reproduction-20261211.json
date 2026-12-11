@@ -1,0 +1,120 @@
+{
+  "scenario": "KTL-FUNC-100-v1",
+  "date": "2026-12-11",
+  "status": "PASS_CURATED_FUNCTIONAL_REHEARSAL",
+  "scope": "Fixed 100-photo functional and repeatability rehearsal; methods appendix applies",
+  "selection_uses_model_outputs": true,
+  "independent_accuracy_evaluation": false,
+  "formal_witness": false,
+  "fresh_environment": {
+    "same_physical_pc": true,
+    "separate_working_directory": true,
+    "new_venv": true,
+    "pip_no_cache": true,
+    "public_sources_cloned": true,
+    "public_models_downloaded": true,
+    "old_runtime_containers_used": false,
+    "os": "Ubuntu 22.04 amd64",
+    "python": "3.10",
+    "backend": "ONNX Runtime CPU"
+  },
+  "input_routes": {
+    "aihub_tar_extraction": "100 hashes verified",
+    "provided_fixture_folder": "100 hashes verified",
+    "two_routes_byte_identical": true
+  },
+  "tested_guards": 8,
+  "sources": {
+    "sils": "5a714216df86c9d99761e107605c43c92cda1191",
+    "autoware": "b371b2dd39383b79209fd41532f5c87aad3a5aaf",
+    "universe": "b35f857da26577811eb37a85fd29436acedf34bf"
+  },
+  "models": {
+    "korean_tl_yolox_s_pilot_batch_1.onnx": "4a66122cc8c364ecc356ff651ddff808f986b6bafa3a109edb126adb4867c962",
+    "candidate_c_batch_1.onnx": "47a3cf703e2bf0eb5a89a27ba928d89611897f7a63ad96ee8ade6270bdb3f30a"
+  },
+  "inputs_lock_sha256": "ba1a2406f0df89ccb9816e0c92bdfc79697bff39b346be37809e1c676f91e126",
+  "requirements_sha256": "65de5204d8eefc8cec641b2cbc941ea78b1d2cc2a936637670f25866d797ea91",
+  "started": "2026-12-11T02:53:44.211348+00:00",
+  "finished": "2026-12-11T02:54:02.925751+00:00",
+  "rounds": [
+    {
+      "round": 1,
+      "correct": 100,
+      "total": 100,
+      "passed": true,
+      "identical_to_first": true,
+      "result_sha256": "b0a826cd8366633532e3fd91c615b7c420f242cf6a5a3e97d31e13df9fcdee85"
+    },
+    {
+      "round": 2,
+      "correct": 100,
+      "total": 100,
+      "passed": true,
+      "identical_to_first": true,
+      "result_sha256": "19d2eb29950129288df44829ad3d7d6b000a61941869b53806c8cd57187fd87e"
+    },
+    {
+      "round": 3,
+      "correct": 100,
+      "total": 100,
+      "passed": true,
+      "identical_to_first": true,
+      "result_sha256": "1c26f57670d2e48fccba8151dc3be0a67b0e3717dfd7c374c10a84a4d22e3988"
+    },
+    {
+      "round": 4,
+      "correct": 100,
+      "total": 100,
+      "passed": true,
+      "identical_to_first": true,
+      "result_sha256": "37731814e56376ea9965293e6f9b7592e4e2e89e031b33108cc322cebfe101fc"
+    },
+    {
+      "round": 5,
+      "correct": 100,
+      "total": 100,
+      "passed": true,
+      "identical_to_first": true,
+      "result_sha256": "c11b9a86ea8fc531df8b2cf739946138fe8d0f228839de41c673b23ab1050447"
+    }
+  ],
+  "source_clone_evidence": [
+    {
+      "repository": "https://github.com/OSS-TEST-GROUP/katech-autoware-sils.git",
+      "commit": "5a714216df86c9d99761e107605c43c92cda1191",
+      "anonymous": true,
+      "time": "2026-12-11T02:53:07.182921+00:00"
+    },
+    {
+      "repository": "https://github.com/OSS-TEST-GROUP/katech-autoware.git",
+      "commit": "b371b2dd39383b79209fd41532f5c87aad3a5aaf",
+      "anonymous": true,
+      "time": "2026-12-11T02:53:09.875660+00:00"
+    },
+    {
+      "repository": "https://github.com/OSS-TEST-GROUP/katech-autoware-universe.git",
+      "commit": "b35f857da26577811eb37a85fd29436acedf34bf",
+      "anonymous": true,
+      "time": "2026-12-11T02:53:12.178432+00:00"
+    }
+  ],
+  "prior_10_photo_results_preserved": {
+    "original": [
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "supplemental": [
+      8,
+      8,
+      8,
+      8,
+      8
+    ]
+  },
+  "physical_other_pc_tested": false,
+  "photos_published": false
+}
